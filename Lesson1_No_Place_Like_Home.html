@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 3 · Lesson 1 — No Place Like Home</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--page-bg:#EDE7D9;--text:#484646;--heading:#004F8E;--plashka-bg:#B8A5D2;--plashka-text:#261736;--plashka-light:#EDE7D9;--card-fill:#EDE7D9;--hairline:rgba(72,70,70,.25);--correct-text:#2F6B3A;--correct-bg:#E4EFE3;--correct-border:#4E7C59;--incorrect-text:#8B2E2E;--incorrect-bg:#F7E5E3;--incorrect-border:#B0413E;}
+*{box-sizing:border-box;}
+body{font-family:'Nunito Sans',sans-serif;background:var(--page-bg);color:var(--text);margin:0;line-height:1.65;}
+h1,h2,h3{font-family:'Oswald',sans-serif;font-weight:600;letter-spacing:.02em;color:var(--heading);}
+.nav-lessons{display:flex;gap:8px;flex-wrap:wrap;padding:14px 24px;background:var(--plashka-bg);}
+.nav-lessons a{color:var(--plashka-text);text-decoration:none;font-weight:700;padding:6px 12px;border-radius:6px;font-size:.9em;}
+.nav-lessons a.active{background:var(--heading);color:var(--plashka-light);}
+header.hero{background:var(--plashka-bg);color:var(--plashka-text);padding:44px 30px;}
+header.hero .eyebrow{background:var(--heading);color:var(--plashka-light);display:inline-block;padding:4px 14px;border-radius:20px;font-weight:700;font-size:.8em;margin-bottom:10px;}
+header.hero h1{color:var(--plashka-text);margin:6px 0;font-size:2.3em;}
+header.hero p{margin:0;font-size:1.05em;opacity:.95;}
+.container{max-width:920px;margin:0 auto;padding:10px 24px 60px;}
+section{background:#fff;border:1px solid var(--hairline);border-radius:14px;padding:26px 30px;margin:28px 0;}
+section h2{border-bottom:3px solid var(--plashka-bg);padding-bottom:10px;margin-top:0;}
+section h3{color:var(--heading);margin-bottom:6px;}
+.badge{background:var(--plashka-bg);color:var(--plashka-text);padding:2px 10px;border-radius:12px;font-size:.72em;font-weight:700;margin-left:8px;vertical-align:middle;}
+table.vocab{width:100%;border-collapse:collapse;margin-top:10px;}
+table.vocab th{background:var(--card-fill);text-align:left;padding:10px;}
+table.vocab td{padding:10px;border-bottom:1px solid var(--hairline);vertical-align:top;}
+.play-btn{background:var(--plashka-bg);color:var(--plashka-text);border:none;border-radius:50%;width:34px;height:34px;cursor:pointer;font-size:1em;flex-shrink:0;}
+.play-btn:hover{opacity:.85;}
+.media-embed iframe{width:100%;height:380px;border:none;border-radius:10px;display:block;}
+.reading-text{background:var(--card-fill);border-left:5px solid var(--heading);padding:20px 24px;border-radius:8px;font-size:1.02em;color:var(--text);}
+.reading-text h4{margin-top:18px;color:var(--heading);}
+.word-bank{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0;padding:16px;background:var(--plashka-bg);border-radius:10px;min-height:54px;}
+.chip{background:var(--card-fill);color:var(--plashka-text);padding:8px 16px;border-radius:20px;font-weight:700;cursor:grab;user-select:none;border:none;}
+.chip.used{opacity:.25;cursor:not-allowed;}
+.chip.selected{background:var(--heading);color:var(--plashka-light);}
+.sentence{margin:12px 0;}
+.blank{display:inline-block;min-width:120px;border-bottom:3px dashed var(--heading);padding:2px 10px;font-weight:700;color:var(--heading);cursor:pointer;text-align:center;}
+.blank.filled{border-bottom-style:solid;}
+.blank.correct{color:var(--correct-text);background:var(--correct-bg);border-color:var(--correct-border);}
+.blank.incorrect{color:var(--incorrect-text);background:var(--incorrect-bg);border-color:var(--incorrect-border);}
+.btn{background:var(--plashka-bg);color:var(--plashka-text);border:none;padding:10px 22px;border-radius:8px;font-weight:700;cursor:pointer;font-size:.95em;margin:10px 8px 0 0;}
+.btn:hover{opacity:.9;}
+.btn.secondary{background:var(--heading);color:var(--plashka-light);}
+.result-line{font-weight:700;margin-top:8px;}
+.reveal{display:none;background:var(--plashka-bg);color:var(--plashka-text);border-left:4px solid var(--heading);padding:14px 18px;margin-top:12px;border-radius:6px;}
+.reveal.show{display:block;}
+.tf-row{display:flex;align-items:center;gap:16px;padding:10px 0;border-bottom:1px solid var(--hairline);flex-wrap:wrap;}
+.tf-row .stmt{flex:1;min-width:200px;}
+.tf-row label{cursor:pointer;margin-right:6px;font-weight:700;}
+.speaking-q{margin:12px 0;padding:10px 0;border-bottom:1px dashed var(--hairline);}
+.speaking-q b{color:var(--heading);}
+img.lesson-photo{width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:14px 0;}
+.debate-box{background:var(--heading);color:var(--plashka-light);border-radius:10px;padding:22px;}
+.debate-box h3{color:var(--plashka-bg);margin-top:0;}
+.debate-box .phrase-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;}
+.debate-box .phrase-col{background:rgba(255,255,255,.12);padding:12px 16px;border-radius:8px;}
+.debate-box .phrase-col h4{color:var(--plashka-bg);margin:0 0 8px;}
+footer{text-align:center;padding:24px;background:var(--plashka-bg);color:var(--plashka-text);font-size:.85em;}
+.ranking-item{display:flex;gap:12px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--hairline);}
+.ranking-item select{padding:4px 8px;border-radius:6px;border:1px solid var(--hairline);font-weight:700;}
+@media(max-width:600px){.debate-box .phrase-grid{grid-template-columns:1fr;}}
+@media print{.no-print{display:none;}.nav-lessons{display:none;}}
+</style>
+</head>
+<body>
+
+<nav class="nav-lessons no-print">
+<a class="active" href="Lesson1_No_Place_Like_Home.html">1 · No Place Like Home</a>
+<a href="Lesson2_Its_a_Long_Story.html">2 · It's a Long Story!</a>
+<a href="Lesson3_Out_of_Sight_of_Land.html">3 · Out of Sight of Land</a>
+<a href="Lesson4_Fixing_Misunderstandings.html">4 · Fixing Misunderstandings</a>
+<a href="Lesson5_Getting_Away_from_the_Crowd.html">5 · Getting Away from the Crowd</a>
+</nav>
+
+<header class="hero">
+<div class="eyebrow">Unit 3 · Travel &amp; Discovery · Lesson 1 of 5</div>
+<h1>No Place Like Home</h1>
+<p>Rediscovering your own city like a tourist — reading, vocabulary and speaking (B1+/B2)</p>
+</header>
+
+<div class="container">
+
+<section>
+<h2>🗣️ Speaking</h2>
+<p>Look at the opinions about travel pinned to the window. Do you agree or disagree with each one? Discuss with a partner and give reasons for your answers.</p>
+<img class="lesson-photo" src="lesson1_warmup_speaking_v7.png" alt="Three ticket notes pinned to a train window, each with an opinion about travel" style="max-height:520px;object-fit:contain;background:#000;">
+</section>
+
+<section>
+<h2>🎬 Warm-up: Unit opener video</h2>
+<p>Before you watch: tell your partner about a place you've travelled to that you'll never forget. What made it so memorable?</p>
+<div class="media-embed">
+<iframe src="https://drive.google.com/file/d/1Fi0lqAl-zhPWJLsZuIl5p8A3VTa8AjUv/preview" allow="autoplay" allowfullscreen></iframe>
+</div>
+<p><b>While you watch:</b> Andrej and Ellie each describe several favourite places. Note down one place mentioned by each speaker.</p>
+<p><b>After watching — discuss:</b></p>
+<div class="speaking-q"><b>1.</b> Whose travel style do you relate to more — Andrej's (nature, diving, cities full of energy) or Ellie's (family memories, small research trips, local cafés)?</div>
+<div class="speaking-q"><b>2.</b> Andrej says New York gives him "so much positive energy." What place gives <u>you</u> that feeling?</div>
+<div class="speaking-q"><b>3.</b> Ellie's favourite place is where she grew up, not somewhere exotic. Do you have a place like that?</div>
+</div>
+
+<section>
+<h2>📖 Reading: "Destination… here"</h2>
+<div class="reading-text">
+<p>A trip that doesn't involve packing for two weeks or finding your passport may not seem like the highlight of your travel agenda, but it can be just as rewarding.</p>
+<p>I live in Toronto, Canada's largest city and one of its most popular tourist destinations. And yet, when I'm looking for a way to spend my time off, more often than not I head out of the city.</p>
+<p>This year I'm determined to change that. Why is it I always feel the need to travel hundreds or thousands of miles to explore when I have so much to learn on my doorstep? Want to try it too? Here are five tips to set about seeing your city through new eyes.</p>
+<h4>1 Take a historical tour.</h4>
+<p>Sure, you can tell a tourist the names of the buildings or tourist spots in your hometown, but do you know their history? Those hop-on, hop-off bus tours might be meant for tourists, but they're a great way to improve your local history knowledge. Plus, taking note of what visitors find interesting can be fascinating, allowing you to see what might at first seem uninteresting in a whole new light. If there is no tourist bus, try joining a free walking tour. It's a great way of not only discovering things you didn't know about your city, but also meeting new people.</p>
+<h4>2 Get a room.</h4>
+<p>Waking up in a hotel or bed and breakfast is a tried-and-tested way to set the mood for exploring. If you live in a suburb, head into the city. If you live in the city, consider spending a weekend getting to know the nearest town. The added excitement of being away from home for the night will only add to the day's fun.</p>
+<h4>3 Set a date.</h4>
+<p>There are places I pass on a regular basis in Toronto. Every time, I promise myself that one day I'll check them out. Take it from me: it will never happen without a plan. So pull out your calendar, set a date and keep it.</p>
+<h4>4 Act like a tourist.</h4>
+<p>I'm not suggesting you stand in the middle of the street taking selfies, while the locals angrily try to get past, but do pop into the tourist information centre, look out for upcoming events and follow local websites to find out what's on.</p>
+<h4>5 Take something small and make it bigger.</h4>
+<p>Your daily wander around the block could turn into a walk around a new neighbourhood. Friday pizza night at home? Why not make it a mission to test out the newest pizzeria in town? You'll be surprised how simple adjustments to your everyday routines can broaden your experiences.</p>
+<p>Discovering hidden places around you and being a tourist in your own city can not only be fun, but bearing in mind how much travelling can contribute to the climate emergency, it can also help save the planet. So, when planning your next holiday, start first by exploring your hometown!</p>
+</div>
+
+<h3 style="margin-top:24px;">Comprehension: True or False</h3>
+<p>According to the text — are these statements true (T) or false (F)?</p>
+<div id="l1-comp">
+<div class="tf-row"><span class="stmt">1. The post is about something the writer has been doing for a while.</span>
+<label><input type="radio" name="c1" value="T"> T</label><label><input type="radio" name="c1" value="F"> F</label></div>
+<div class="tf-row"><span class="stmt">2. She's not happy about her normal travel habits.</span>
+<label><input type="radio" name="c2" value="T"> T</label><label><input type="radio" name="c2" value="F"> F</label></div>
+<div class="tf-row"><span class="stmt">3. Taking a tourist bus can teach you about a place's past.</span>
+<label><input type="radio" name="c3" value="T"> T</label><label><input type="radio" name="c3" value="F"> F</label></div>
+<div class="tf-row"><span class="stmt">4. Being a tourist is presented as a lonely activity.</span>
+<label><input type="radio" name="c4" value="T"> T</label><label><input type="radio" name="c4" value="F"> F</label></div>
+<div class="tf-row"><span class="stmt">5. You can decide to be a tourist for the day that same morning.</span>
+<label><input type="radio" name="c5" value="T"> T</label><label><input type="radio" name="c5" value="F"> F</label></div>
+<div class="tf-row"><span class="stmt">6. It's easy to make small changes to your lifestyle to become a tourist in your own town.</span>
+<label><input type="radio" name="c6" value="T"> T</label><label><input type="radio" name="c6" value="F"> F</label></div>
+</div>
+<button class="btn" onclick="checkComp()">Check answers</button>
+<div class="result-line" id="l1-comp-result"></div>
+
+<h3 style="margin-top:26px;">Critical thinking: rank the tips</h3>
+<p>Work in pairs. Rank the five tips from most (1) to least (5) useful for someone who wants to explore their own city. Be ready to justify your ranking out loud.</p>
+<div id="l1-ranking">
+<div class="ranking-item"><span>Take a historical tour</span><select><option>—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+<div class="ranking-item"><span>Get a room</span><select><option>—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+<div class="ranking-item"><span>Set a date</span><select><option>—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+<div class="ranking-item"><span>Act like a tourist</span><select><option>—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+<div class="ranking-item"><span>Take something small and make it bigger</span><select><option>—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+</div>
+</section>
+
+<section>
+<h2>🔊 Vocabulary <span class="badge">click to hear it</span></h2>
+<table class="vocab">
+<tr><th></th><th>Word / phrase</th><th>Definition</th><th>Example</th></tr>
+<tr><td><button class="play-btn" data-word="head out">🔊</button></td><td><b>head out</b> (phr v)</td><td>to go somewhere</td><td>Even at 10pm, they decided to head out for dinner.</td></tr>
+<tr><td><button class="play-btn" data-word="set about">🔊</button></td><td><b>set about</b> (phr v)</td><td>to start doing something</td><td>Dan set about cleaning the flat before the party.</td></tr>
+<tr><td><button class="play-btn" data-word="it's on my doorstep">🔊</button></td><td><b>on my doorstep</b></td><td>very close, no need to travel far</td><td>The park is almost on Ruth's doorstep.</td></tr>
+<tr><td><button class="play-btn" data-word="hop on hop off bus">🔊</button></td><td><b>hop-on hop-off bus</b></td><td>a tourist bus that stops at the sights around a city</td><td>Kate loves touring cities on a hop-on hop-off bus.</td></tr>
+<tr><td><button class="play-btn" data-word="determined">🔊</button></td><td><b>determined</b></td><td>having firmly decided to do something</td><td>Elise is determined to visit Seoul this summer.</td></tr>
+<tr><td><button class="play-btn" data-word="rewarding">🔊</button></td><td><b>rewarding</b></td><td>gives you pleasure or satisfaction</td><td>She finds it rewarding to learn about the places she visits.</td></tr>
+<tr><td><button class="play-btn" data-word="highlight">🔊</button></td><td><b>highlight</b> (v)</td><td>to emphasize something</td><td>James used a red pen to highlight the key notes.</td></tr>
+<tr><td><button class="play-btn" data-word="time consuming">🔊</button></td><td><b>time-consuming</b></td><td>uses up a lot of your time</td><td>Taking a bus is cheaper but more time-consuming.</td></tr>
+<tr><td><button class="play-btn" data-word="broaden your mind">🔊</button></td><td><b>broaden your mind</b></td><td>to learn more and understand other cultures/ways of life</td><td>Reading about different topics broadens our minds.</td></tr>
+<tr><td><button class="play-btn" data-word="bearing in mind">🔊</button></td><td><b>bearing in mind</b></td><td>remembering something for later, taking it into account</td><td>Bearing in mind the traffic, Tina rode her bike instead.</td></tr>
+<tr><td><button class="play-btn" data-word="wander">🔊</button></td><td><b>wander</b> (n)</td><td>a slow walk without a planned destination</td><td>Joanne took a wander around the park.</td></tr>
+<tr><td><button class="play-btn" data-word="tag along">🔊</button></td><td><b>tag along</b> (phr v)</td><td>to go somewhere with someone, often uninvited</td><td>My dad had a work trip, and my mum and I tagged along.</td></tr>
+<tr><td><button class="play-btn" data-word="fond of">🔊</button></td><td><b>fond of</b></td><td>liking someone or something a lot</td><td>I'm especially fond of the little corner café.</td></tr>
+</table>
+</section>
+
+<section>
+<h2>✏️ Paraphrase it</h2>
+<p>Rewrite each sentence, replacing the underlined words with a word/phrase from the vocabulary list that means the same thing. There's one extra word you won't need.</p>
+<div class="word-bank" id="l1-para-bank">
+<span class="chip" id="p1" data-word="determined">determined</span>
+<span class="chip" id="p2" data-word="on my doorstep">on my doorstep</span>
+<span class="chip" id="p3" data-word="broaden your mind">broaden your mind</span>
+<span class="chip" id="p4" data-word="time-consuming">time-consuming</span>
+<span class="chip" id="p5" data-word="wander">wander</span>
+<span class="chip" id="p6" data-word="head out">head out</span>
+<span class="chip" id="p7" data-word="fond of">fond of</span>
+</div>
+<ol>
+<li>The museum is <u>very close, just a short walk away</u> — I could go every weekend.</li>
+<li>She's <u>firmly decided</u> to learn the whole subway map this year.</li>
+<li>Cooking with people from other cultures really helps you <u>learn to understand different ways of life</u>.</li>
+<li>Getting the paperwork ready for the trip was <u>a real drain on our time</u>.</li>
+<li>We just went for <u>an unplanned, slow walk</u> around the old town, no map, no plan.</li>
+<li>Let's <u>go out</u> around 7 — the market closes early.</li>
+</ol>
+<button class="btn" onclick="toggleReveal('l1-para-answers')">Show answers</button>
+<div class="reveal" id="l1-para-answers">1. on my doorstep &nbsp;•&nbsp; 2. determined &nbsp;•&nbsp; 3. broaden your mind &nbsp;•&nbsp; 4. time-consuming &nbsp;•&nbsp; 5. wander &nbsp;•&nbsp; 6. head out &nbsp;(extra word: fond of)</div>
+</section>
+
+<section>
+<h2>🙋 True or False — about YOU</h2>
+<p>Mark each sentence true or false for your own life, then explain your answer to a partner.</p>
+<div id="l1-tf">
+<div class="tf-row"><span class="stmt">1. I'm <b>determined</b> to visit every country in my region before I'm 40.</span><label><input type="radio" name="t1">T</label><label><input type="radio" name="t1">F</label></div>
+<div class="tf-row"><span class="stmt">2. There's a museum or park practically <b>on my doorstep</b> that I've never visited.</span><label><input type="radio" name="t2">T</label><label><input type="radio" name="t2">F</label></div>
+<div class="tf-row"><span class="stmt">3. I find grocery shopping strangely <b>rewarding</b>.</span><label><input type="radio" name="t3">T</label><label><input type="radio" name="t3">F</label></div>
+<div class="tf-row"><span class="stmt">4. I'm quite <b>fond of</b> at least one place most people find boring.</span><label><input type="radio" name="t4">T</label><label><input type="radio" name="t4">F</label></div>
+<div class="tf-row"><span class="stmt">5. I'd happily <b>tag along</b> on a friend's business trip if I could.</span><label><input type="radio" name="t5">T</label><label><input type="radio" name="t5">F</label></div>
+<div class="tf-row"><span class="stmt">6. I often <b>head out</b> for a walk with absolutely no plan.</span><label><input type="radio" name="t6">T</label><label><input type="radio" name="t6">F</label></div>
+</div>
+<p style="font-style:italic;">No wrong answers here — just compare with your partner and ask at least one follow-up question each.</p>
+</section>
+
+<section>
+<h2>🖼️ Describe the picture</h2>
+<img class="lesson-photo" src="https://commons.wikimedia.org/wiki/Special:FilePath/Hop_on_hop_off_Bus_Wien.jpg" alt="A hop-on hop-off tourist bus in Vienna" onerror="this.style.display='none'; document.getElementById('l1-img-fallback').style.display='block';">
+<p id="l1-img-fallback" style="display:none;font-style:italic;">(Picture: a red hop-on hop-off tourist bus parked in a European city, with passengers boarding on the upper open deck.)</p>
+<p>Describe the picture to your partner using <b>at least 5</b> words or phrases from today's vocabulary list (e.g. <i>hop-on hop-off bus, wander, discover, on my doorstep, tourist spot…</i>). Your partner listens with their eyes closed and tries to picture the scene, then checks the photo.</p>
+</section>
+
+<section>
+<h2>🧩 Fill in the gaps <span class="badge">drag the words — order shuffles every time</span></h2>
+<div class="word-bank" id="l1-gap-bank">
+<span class="chip" id="g1" data-word="head out">head out</span>
+<span class="chip" id="g2" data-word="set about">set about</span>
+<span class="chip" id="g3" data-word="on my doorstep">on my doorstep</span>
+<span class="chip" id="g4" data-word="determined">determined</span>
+<span class="chip" id="g5" data-word="rewarding">rewarding</span>
+<span class="chip" id="g6" data-word="time-consuming">time-consuming</span>
+<span class="chip" id="g7" data-word="bearing in mind">bearing in mind</span>
+<span class="chip" id="g8" data-word="wander">wander</span>
+</div>
+<div id="l1-gap-sentences">
+<p class="sentence">1. Renovating the kitchen ourselves was far more <span class="blank" data-answer="time-consuming"></span> than we expected.</p>
+<p class="sentence">2. There's a gorgeous little bakery almost <span class="blank" data-answer="on my doorstep"></span>, and I only discovered it last week.</p>
+<p class="sentence">3. I took a slow <span class="blank" data-answer="wander"></span> around the harbour with no destination in mind.</p>
+<p class="sentence">4. She's <span class="blank" data-answer="determined"></span> to finish the marathon this year, no matter what.</p>
+<p class="sentence">5. <span class="blank" data-answer="bearing in mind"></span> how busy the roads get, we left an hour early.</p>
+<p class="sentence">6. He decided to <span class="blank" data-answer="set about"></span> learning the guitar during the long winter.</p>
+<p class="sentence">7. Volunteering abroad was exhausting, but incredibly <span class="blank" data-answer="rewarding"></span>.</p>
+<p class="sentence">8. It was already dark, so we decided to <span class="blank" data-answer="head out"></span> before the last train.</p>
+</div>
+<button class="btn" onclick="checkGaps('l1-gap-sentences','l1-gap-result')">Check answers</button>
+<button class="btn secondary" onclick="location.reload()">Reshuffle</button>
+<div class="result-line" id="l1-gap-result"></div>
+</section>
+
+<section>
+<h2>🗣️ Speaking — answer using the word in bold</h2>
+<div class="speaking-q">1. What's a place that's practically <b>on your doorstep</b> that you've never properly explored?</div>
+<div class="speaking-q">2. Have you ever been <b>determined</b> to do something, even when people told you it was a bad idea?</div>
+<div class="speaking-q">3. What's the most <b>time-consuming</b> part of planning a trip, for you?</div>
+<div class="speaking-q">4. Tell me about a moment that felt genuinely <b>rewarding</b>, even though it was hard work.</div>
+<div class="speaking-q">5. Is there somewhere you're <b>fond of</b> that most people would find strange or boring?</div>
+<div class="speaking-q">6. When did you last <b>head out</b> somewhere with absolutely no plan?</div>
+<div class="speaking-q">7. What's something you keep meaning to <b>set about</b> doing but keep putting off?</div>
+<div class="speaking-q">8. <b>Bearing in mind</b> how expensive travel is right now, what would you change about how you plan trips?</div>
+</section>
+
+<section>
+<div class="debate-box">
+<h3>⚖️ Debate</h3>
+<p style="font-size:1.1em;font-weight:700;">Motion: "Being a tourist in your own city is just as valuable as travelling abroad."</p>
+<p>Split into two teams — FOR and AGAINST. Prepare for 5 minutes using the vocabulary from this lesson, then debate for 8 minutes.</p>
+<div class="phrase-grid" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr));">
+<div class="phrase-col"><h4>Presenting your idea</h4>
+In my opinion, …<br>As far as I'm concerned…<br>I, personally, believe that…<br>I truly believe that…</div>
+<div class="phrase-col"><h4>Presenting arguments</h4>
+First, …<br>For example, …<br>Let's imagine this situation…<br>Another important point is that…<br>Additionally, …<br>In conclusion, I would like to say that…</div>
+<div class="phrase-col"><h4>Agreeing</h4>
+I agree with it.<br>Good point!<br>Fair enough!<br>Yeah, I also believe that…</div>
+<div class="phrase-col"><h4>Disagreeing</h4>
+I understand your point, but I disagree because…<br>On the contrary, …<br>That may be true, however, …</div>
+<div class="phrase-col"><h4>Asking questions</h4>
+Could you clarify what you mean by…?<br>What do you think about the idea that…?</div>
+<div class="phrase-col"><h4>Polite interjections</h4>
+May I add that…</div>
+<div class="phrase-col"><h4>Ending a debate</h4>
+I would stick to my point.<br>Let's agree to disagree.<br>Let's meet halfway.</div>
+</div>
+<p style="margin-top:14px;"><b>FOR points to consider:</b> cost, the climate emergency, discovering hidden history <b>on your doorstep</b>, being <b>time-consuming</b> to travel far.<br>
+<b>AGAINST points to consider:</b> novelty and culture shock abroad, language practice, the excitement of the unfamiliar.</p>
+</div>
+</section>
+
+</div>
+
+<footer>Unit 3 · Voices Upper-Intermediate — Lesson 1 of 5 · Built for Darina's classroom</footer>
+
+<script>
+function playWord(el){
+  const w = el.getAttribute('data-word');
+  const u = new SpeechSynthesisUtterance(w);
+  u.lang = 'en-GB'; u.rate = 0.9;
+  speechSynthesis.cancel(); speechSynthesis.speak(u);
+}
+document.querySelectorAll('.play-btn').forEach(b=>b.addEventListener('click', ()=>playWord(b)));
+
+function shuffleArray(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+function setupDragFill(bankId, sentId){
+  const bank = document.getElementById(bankId);
+  const sc = document.getElementById(sentId);
+  if(!bank || !sc) return;
+  shuffleArray(Array.from(bank.children)).forEach(c=>bank.appendChild(c));
+  shuffleArray(Array.from(sc.children)).forEach(s=>sc.appendChild(s));
+  let selected = null;
+  bank.querySelectorAll('.chip').forEach(chip=>{
+    chip.setAttribute('draggable','true');
+    chip.addEventListener('dragstart', e=>{
+      e.dataTransfer.setData('text/plain', chip.dataset.word);
+      e.dataTransfer.setData('chipid', chip.id);
+    });
+    chip.addEventListener('click', ()=>{
+      if(chip.classList.contains('used')) return;
+      if(selected) selected.classList.remove('selected');
+      selected = chip; chip.classList.add('selected');
+    });
+  });
+  sc.querySelectorAll('.blank').forEach(blank=>{
+    blank.addEventListener('dragover', e=>e.preventDefault());
+    blank.addEventListener('drop', e=>{
+      e.preventDefault();
+      const word = e.dataTransfer.getData('text/plain');
+      const chipId = e.dataTransfer.getData('chipid');
+      dropWord(blank, word, chipId);
+    });
+    blank.addEventListener('click', ()=>{
+      if(!selected || blank.classList.contains('filled')) return;
+      dropWord(blank, selected.dataset.word, selected.id);
+    });
+  });
+  function dropWord(blank, word, chipId){
+    blank.textContent = word;
+    blank.classList.add('filled');
+    blank.dataset.given = word;
+    const chip = document.getElementById(chipId);
+    if(chip){ chip.classList.add('used'); chip.classList.remove('selected'); }
+    selected = null;
+  }
+}
+setupDragFill('l1-gap-bank','l1-gap-sentences');
+
+function checkGaps(sentId, resultId){
+  const sc = document.getElementById(sentId);
+  let correct=0, total=0;
+  sc.querySelectorAll('.blank').forEach(b=>{
+    total++;
+    const given=(b.dataset.given||'').toLowerCase().trim();
+    const ans=b.dataset.answer.toLowerCase().trim();
+    if(given===ans){ b.classList.add('correct'); b.classList.remove('incorrect'); correct++; }
+    else { b.classList.add('incorrect'); b.classList.remove('correct'); }
+  });
+  document.getElementById(resultId).textContent = correct+' / '+total+' correct';
+}
+
+function toggleReveal(id){ document.getElementById(id).classList.toggle('show'); }
+
+function checkComp(){
+  const answers = {c1:'F',c2:'T',c3:'T',c4:'F',c5:'F',c6:'T'};
+  let correct=0;
+  for(const name in answers){
+    const checked = document.querySelector('input[name="'+name+'"]:checked');
+    if(checked && checked.value===answers[name]) correct++;
+  }
+  document.getElementById('l1-comp-result').textContent = correct+' / 6 correct';
+}
+</script>
+</body>
+</html>

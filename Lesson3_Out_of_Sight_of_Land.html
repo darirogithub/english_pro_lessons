@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 3 · Lesson 3 — Out of Sight of Land</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--page-bg:#EDE7D9;--text:#484646;--heading:#004F8E;--plashka-bg:#B8A5D2;--plashka-text:#261736;--plashka-light:#EDE7D9;--card-fill:#EDE7D9;--hairline:rgba(72,70,70,.25);--correct-text:#2F6B3A;--correct-bg:#E4EFE3;--correct-border:#4E7C59;--incorrect-text:#8B2E2E;--incorrect-bg:#F7E5E3;--incorrect-border:#B0413E;}
+*{box-sizing:border-box;}
+body{font-family:'Nunito Sans',sans-serif;background:var(--page-bg);color:var(--text);margin:0;line-height:1.65;}
+h1,h2,h3{font-family:'Oswald',sans-serif;font-weight:600;letter-spacing:.02em;color:var(--heading);}
+.nav-lessons{display:flex;gap:8px;flex-wrap:wrap;padding:14px 24px;background:var(--plashka-bg);}
+.nav-lessons a{color:var(--plashka-text);text-decoration:none;font-weight:700;padding:6px 12px;border-radius:6px;font-size:.9em;}
+.nav-lessons a.active{background:var(--heading);color:var(--plashka-light);}
+header.hero{background:var(--plashka-bg);color:var(--plashka-text);padding:44px 30px;}
+header.hero .eyebrow{background:var(--heading);color:var(--plashka-light);display:inline-block;padding:4px 14px;border-radius:20px;font-weight:700;font-size:.8em;margin-bottom:10px;}
+header.hero h1{color:var(--plashka-text);margin:6px 0;font-size:2.3em;}
+header.hero p{margin:0;font-size:1.05em;opacity:.95;}
+.container{max-width:920px;margin:0 auto;padding:10px 24px 60px;}
+section{background:#fff;border:1px solid var(--hairline);border-radius:14px;padding:26px 30px;margin:28px 0;}
+section h2{border-bottom:3px solid var(--plashka-bg);padding-bottom:10px;margin-top:0;}
+section h3{color:var(--heading);margin-bottom:6px;}
+.badge{background:var(--plashka-bg);color:var(--plashka-text);padding:2px 10px;border-radius:12px;font-size:.72em;font-weight:700;margin-left:8px;vertical-align:middle;}
+table.vocab{width:100%;border-collapse:collapse;margin-top:10px;}
+table.vocab th{background:var(--card-fill);text-align:left;padding:10px;}
+table.vocab td{padding:10px;border-bottom:1px solid var(--hairline);vertical-align:top;}
+.play-btn{background:var(--plashka-bg);color:var(--plashka-text);border:none;border-radius:50%;width:34px;height:34px;cursor:pointer;font-size:1em;flex-shrink:0;}
+.play-btn:hover{opacity:.85;}
+.media-embed iframe{width:100%;height:80px;border:none;border-radius:10px;display:block;}
+.reading-text{background:var(--card-fill);border-left:5px solid var(--heading);padding:20px 24px;border-radius:8px;font-size:1.02em;color:var(--text);}
+.bullet-list{background:var(--card-fill);border-radius:8px;padding:18px 24px;}
+.bullet-list div{padding:5px 0;}
+.word-bank{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0;padding:16px;background:var(--plashka-bg);border-radius:10px;min-height:54px;}
+.chip{background:var(--card-fill);color:var(--plashka-text);padding:8px 16px;border-radius:20px;font-weight:700;cursor:grab;user-select:none;border:none;}
+.chip.used{opacity:.25;cursor:not-allowed;}
+.chip.selected{background:var(--heading);color:var(--plashka-light);}
+.sentence{margin:12px 0;}
+.blank{display:inline-block;min-width:120px;border-bottom:3px dashed var(--heading);padding:2px 10px;font-weight:700;color:var(--heading);cursor:pointer;text-align:center;}
+.blank.filled{border-bottom-style:solid;}
+.blank.correct{color:var(--correct-text);background:var(--correct-bg);border-color:var(--correct-border);}
+.blank.incorrect{color:var(--incorrect-text);background:var(--incorrect-bg);border-color:var(--incorrect-border);}
+.btn{background:var(--plashka-bg);color:var(--plashka-text);border:none;padding:10px 22px;border-radius:8px;font-weight:700;cursor:pointer;font-size:.95em;margin:10px 8px 0 0;}
+.btn:hover{opacity:.9;}
+.btn.secondary{background:var(--heading);color:var(--plashka-light);}
+.result-line{font-weight:700;margin-top:8px;}
+.reveal{display:none;background:var(--plashka-bg);color:var(--plashka-text);border-left:4px solid var(--heading);padding:14px 18px;margin-top:12px;border-radius:6px;}
+.reveal.show{display:block;}
+.tf-row{display:flex;align-items:center;gap:16px;padding:10px 0;border-bottom:1px solid var(--hairline);flex-wrap:wrap;}
+.tf-row .stmt{flex:1;min-width:200px;}
+.tf-row label{cursor:pointer;margin-right:6px;font-weight:700;}
+.speaking-q{margin:12px 0;padding:10px 0;border-bottom:1px dashed var(--hairline);}
+.speaking-q b{color:var(--heading);}
+img.lesson-photo{width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:14px 0;}
+.debate-box{background:var(--heading);color:var(--plashka-light);border-radius:10px;padding:22px;}
+.debate-box h3{color:var(--plashka-bg);margin-top:0;}
+.debate-box .phrase-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;}
+.debate-box .phrase-col{background:rgba(255,255,255,.12);padding:12px 16px;border-radius:8px;}
+.debate-box .phrase-col h4{color:var(--plashka-bg);margin:0 0 8px;}
+.collo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin-top:14px;}
+.collo-grid span{background:var(--plashka-bg);color:var(--plashka-text);padding:8px 12px;border-radius:8px;font-weight:700;text-align:center;cursor:pointer;}
+footer{text-align:center;padding:24px;background:var(--plashka-bg);color:var(--plashka-text);font-size:.85em;}
+@media(max-width:600px){.debate-box .phrase-grid{grid-template-columns:1fr;}}
+@media print{.no-print{display:none;}.nav-lessons{display:none;}}
+</style>
+</head>
+<body>
+
+<nav class="nav-lessons no-print">
+<a href="Lesson1_No_Place_Like_Home.html">1 · No Place Like Home</a>
+<a href="Lesson2_Its_a_Long_Story.html">2 · It's a Long Story!</a>
+<a class="active" href="Lesson3_Out_of_Sight_of_Land.html">3 · Out of Sight of Land</a>
+<a href="Lesson4_Fixing_Misunderstandings.html">4 · Fixing Misunderstandings</a>
+<a href="Lesson5_Getting_Away_from_the_Crowd.html">5 · Getting Away from the Crowd</a>
+</nav>
+
+<header class="hero">
+<div class="eyebrow">Unit 3 · Travel &amp; Discovery · Lesson 3 of 5</div>
+<h1>Out of Sight of Land</h1>
+<p>The Polynesian voyages, "go on" collocations, and listening for detail (B1+/B2)</p>
+</header>
+
+<div class="container">
+
+<section>
+<h2>🗣️ Warm-up</h2>
+<p><b>voyage</b> (n) — a very long journey, often by ship.</p>
+<div class="speaking-q">1. Why did people go on voyages in the past?</div>
+<div class="speaking-q">2. What were some of the dangers of long voyages?</div>
+<div class="speaking-q">3. Would you like to go on a voyage? Where to?</div>
+</section>
+
+<section>
+<h2>📖 How did the Polynesians make it so far?</h2>
+<div class="bullet-list">
+<div>• Twenty to thirty people on board.</div>
+<div>• No compasses or navigation tools — they used the sun, moon and stars, and studied clouds, wave patterns, birds and fish.</div>
+<div>• Sang songs to help them remember the knowledge they needed.</div>
+<div>• Took water and food with them, and fished from canoes.</div>
+<div>• Lightweight canoes built for speed.</div>
+<div>• The Lapita people set out around 1200 BCE; the Polynesians followed around 500 CE, eventually reaching as far as Hawai'i, Rapa Nui and even South America (bringing sweet potatoes back with them).</div>
+</div>
+
+<h3 style="margin-top:22px;">🎧 Listening</h3>
+<div class="media-embed"><iframe src="https://drive.google.com/file/d/1sJXMcKtni-7quMrcZyXQgdqZ1PMH3Gqy/preview" allow="autoplay"></iframe></div>
+<p>Listen to the audiobook extract. Note down <b>one extra fact</b> you hear that isn't in the list above.</p>
+
+<div class="reading-text" style="margin-top:16px;">
+<p>It was the Polynesians who went on the greatest voyages by sea when they ended up on some of the remotest islands on the planet. These were sailors used to island hopping, stopping over for a while before carrying on. But around 1200 BCE, the Lapita set off on a journey east. Some settled down in the Santa Cruz Islands, but others headed for new undiscovered islands. They made it as far as Tonga, where they stayed for a few hundred years. Eventually, the Polynesians reached the Cook Islands; navigators used a combination of 'wayfinding' skills to steer across the ocean. Much of the Pacific was within their reach in their fast canoes. If they needed to turn back, they could just let the wind bring them home to safety.</p>
+</div>
+</section>
+
+<section>
+<h2>🔊 Vocabulary <span class="badge">click to hear it</span></h2>
+<table class="vocab">
+<tr><th></th><th>Word / phrase</th><th>Definition</th><th>Example</th></tr>
+<tr><td><button class="play-btn" data-word="voyage">🔊</button></td><td><b>voyage</b></td><td>a very long journey, often by ship</td><td>The voyage by ship took three weeks.</td></tr>
+<tr><td><button class="play-btn" data-word="compass">🔊</button></td><td><b>compass</b></td><td>an instrument that shows where north is</td><td>Without his compass, Shawn wouldn't know which way was north.</td></tr>
+<tr><td><button class="play-btn" data-word="wayfinding">🔊</button></td><td><b>wayfinding</b></td><td>skills travellers use to find their way, e.g. following stars</td><td>Sailors used wayfinding skills like the stars to guide them.</td></tr>
+<tr><td><button class="play-btn" data-word="remote">🔊</button></td><td><b>remote</b></td><td>far away from anywhere else</td><td>Antarctica is one of the most remote parts of the world.</td></tr>
+<tr><td><button class="play-btn" data-word="navigator">🔊</button></td><td><b>navigator</b></td><td>a person who uses instruments/nature signs to find the way</td><td>Elijah was the navigator, so there was no chance of getting lost.</td></tr>
+<tr><td><button class="play-btn" data-word="undiscovered">🔊</button></td><td><b>undiscovered</b></td><td>not found before</td><td>Jane searched for an undiscovered beach that no one else knew about.</td></tr>
+</table>
+
+<h3 style="margin-top:24px;">Focus on: travel collocations with <i>go on</i></h3>
+<p><i>Go on</i> collocates with many travel expressions. Click each one to hear it.</p>
+<div class="collo-grid">
+<span onclick="playWord(this)" data-word="go on a cruise">go on a cruise</span>
+<span onclick="playWord(this)" data-word="go on a bus tour">go on a bus tour</span>
+<span onclick="playWord(this)" data-word="go on a package holiday">go on a package holiday</span>
+<span onclick="playWord(this)" data-word="go on a city break">go on a city break</span>
+<span onclick="playWord(this)" data-word="go on a guided tour">go on a guided tour</span>
+<span onclick="playWord(this)" data-word="go on a ski holiday">go on a ski holiday</span>
+<span onclick="playWord(this)" data-word="go on a backpacking trip">go on a backpacking trip</span>
+<span onclick="playWord(this)" data-word="go on a business trip">go on a business trip</span>
+<span onclick="playWord(this)" data-word="go on a language exchange">go on a language exchange</span>
+<span onclick="playWord(this)" data-word="go on a scientific expedition">go on a scientific expedition</span>
+<span onclick="playWord(this)" data-word="go on a safari">go on a safari</span>
+</div>
+</section>
+
+<section>
+<h2>✏️ Paraphrase it</h2>
+<p>Rewrite each sentence, replacing the underlined words with a word or "go on" collocation from this lesson. One is extra.</p>
+<ol>
+<li>They took <u>a very long sea journey</u> that lasted almost a month.</li>
+<li>The village was so <u>far away from anywhere else</u> that it took two days to reach by boat.</li>
+<li>Without GPS, the ship relied entirely on <u>an instrument that shows north</u>.</li>
+<li>My cousin is <u>the person on board responsible for finding the way</u> for their sailing club.</li>
+<li>Next spring we're going to <u>travel to look at wild animals</u> in Tanzania.</li>
+<li>We're saving up for <u>a long trip on a ship with cabins and entertainment</u> around the Mediterranean.</li>
+</ol>
+<button class="btn" onclick="toggleReveal('l3-para-answers')">Show answers</button>
+<div class="reveal" id="l3-para-answers">1. voyage &nbsp;•&nbsp; 2. remote &nbsp;•&nbsp; 3. compass &nbsp;•&nbsp; 4. navigator &nbsp;•&nbsp; 5. go on a safari &nbsp;•&nbsp; 6. go on a cruise &nbsp;(extra word: undiscovered)</div>
+</section>
+
+<section>
+<h2>🙋 True or False — about YOU</h2>
+<div class="tf-row"><span class="stmt">1. I've been on a <b>cruise</b> at least once in my life.</span><label><input type="radio" name="t1">T</label><label><input type="radio" name="t1">F</label></div>
+<div class="tf-row"><span class="stmt">2. I'd rather go on a <b>backpacking trip</b> than a <b>package holiday</b>.</span><label><input type="radio" name="t2">T</label><label><input type="radio" name="t2">F</label></div>
+<div class="tf-row"><span class="stmt">3. I could survive a week somewhere completely <b>remote</b>, with no phone signal.</span><label><input type="radio" name="t3">T</label><label><input type="radio" name="t3">F</label></div>
+<div class="tf-row"><span class="stmt">4. I've been the <b>navigator</b> on a road trip and gotten everyone lost.</span><label><input type="radio" name="t4">T</label><label><input type="radio" name="t4">F</label></div>
+<div class="tf-row"><span class="stmt">5. I'd love to go on a <b>language exchange</b> for a month.</span><label><input type="radio" name="t5">T</label><label><input type="radio" name="t5">F</label></div>
+<p style="font-style:italic;">Compare with a partner — ask "why/why not" for at least two answers.</p>
+</section>
+
+<section>
+<h2>🖼️ Describe the picture</h2>
+<img class="lesson-photo" src="https://commons.wikimedia.org/wiki/Special:FilePath/Hokule'aSailing2009.jpg" alt="The Hōkūle'a, a Polynesian double-hulled voyaging canoe, sailing" onerror="this.style.display='none'; document.getElementById('l3-img-fallback').style.display='block';">
+<p id="l3-img-fallback" style="display:none;font-style:italic;">(Picture: the Hōkūle'a, a traditional Polynesian double-hulled sailing canoe, out at sea with its sails up.)</p>
+<p>This is the Hōkūle'a — built in 1975 as a recreation of a traditional Polynesian voyaging canoe. Describe the picture using at least 4 words from today's vocabulary (<i>voyage, compass, wayfinding, remote, navigator...</i>) and imagine what the 20-30 people on board might be doing right now.</p>
+</section>
+
+<section>
+<h2>🧩 Fill in the gaps <span class="badge">drag the words — order shuffles every time</span></h2>
+<div class="word-bank" id="l3-gap-bank">
+<span class="chip" id="g1" data-word="voyage">voyage</span>
+<span class="chip" id="g2" data-word="compass">compass</span>
+<span class="chip" id="g3" data-word="wayfinding">wayfinding</span>
+<span class="chip" id="g4" data-word="remote">remote</span>
+<span class="chip" id="g5" data-word="navigator">navigator</span>
+<span class="chip" id="g6" data-word="undiscovered">undiscovered</span>
+<span class="chip" id="g7" data-word="go on a safari">go on a safari</span>
+<span class="chip" id="g8" data-word="go on a city break">go on a city break</span>
+</div>
+<div id="l3-gap-sentences">
+<p class="sentence">1. The whole <span class="blank" data-answer="voyage"></span> took almost six weeks by ship.</p>
+<p class="sentence">2. Ancient sailors didn't have a <span class="blank" data-answer="compass"></span> — they read the stars instead.</p>
+<p class="sentence">3. Traditional <span class="blank" data-answer="wayfinding"></span> relies on clouds, waves, birds and fish.</p>
+<p class="sentence">4. The research station is in one of the most <span class="blank" data-answer="remote"></span> places on Earth.</p>
+<p class="sentence">5. As the ship's <span class="blank" data-answer="navigator"></span>, she was responsible for the whole route.</p>
+<p class="sentence">6. They spent weeks searching for an <span class="blank" data-answer="undiscovered"></span> island that turned out not to exist.</p>
+<p class="sentence">7. Next month we're going to <span class="blank" data-answer="go on a safari"></span> in Kenya.</p>
+<p class="sentence">8. We fancied something short, so we decided to <span class="blank" data-answer="go on a city break"></span> in Lisbon instead.</p>
+</div>
+<button class="btn" onclick="checkGaps('l3-gap-sentences','l3-gap-result')">Check answers</button>
+<button class="btn secondary" onclick="location.reload()">Reshuffle</button>
+<div class="result-line" id="l3-gap-result"></div>
+</section>
+
+<section>
+<h2>🗣️ Speaking — answer using the word in bold</h2>
+<div class="speaking-q">1. Would you rather go on a <b>guided tour</b> or explore completely alone? Why?</div>
+<div class="speaking-q">2. Have you ever visited somewhere genuinely <b>remote</b>? What was it like?</div>
+<div class="speaking-q">3. Who's the best <b>navigator</b> in your family or friend group — and the worst?</div>
+<div class="speaking-q">4. Would you go on a <b>scientific expedition</b> if you had the chance? Where to?</div>
+<div class="speaking-q">5. Do you think there are any truly <b>undiscovered</b> places left on Earth?</div>
+<div class="speaking-q">6. If you could go on any kind of trip from this lesson's vocabulary right now, which would you choose — <b>cruise, safari, city break, language exchange</b>?</div>
+</section>
+
+<section>
+<div class="debate-box">
+<h3>⚖️ Debate</h3>
+<p style="font-size:1.1em;font-weight:700;">Motion: "GPS and modern navigation technology have made us worse travellers."</p>
+<p>Prepare for 5 minutes using the vocabulary from this lesson, then debate for 8 minutes.</p>
+<div class="phrase-grid">
+<div class="phrase-col"><h4>Useful language — arguing</h4>
+I'd argue that…<br>The main problem with this is…<br>Historically speaking, …<br>There's no denying that…</div>
+<div class="phrase-col"><h4>Useful language — responding</h4>
+I see your point, but…<br>That's true up to a point, however…<br>On the other hand, …<br>I'm not convinced that…</div>
+</div>
+<p style="margin-top:14px;"><b>FOR points:</b> we've lost basic wayfinding skills, over-reliance on phones, no sense of direction anymore.<br><b>AGAINST points:</b> safety, efficiency, access to remote places that were previously undiscoverable for casual travellers.</p>
+</div>
+</section>
+
+</div>
+
+<footer>Unit 3 · Voices Upper-Intermediate — Lesson 3 of 5 · Built for Darina's classroom</footer>
+
+<script>
+function playWord(el){
+  const w = el.getAttribute('data-word');
+  const u = new SpeechSynthesisUtterance(w);
+  u.lang = 'en-GB'; u.rate = 0.9;
+  speechSynthesis.cancel(); speechSynthesis.speak(u);
+}
+document.querySelectorAll('.play-btn').forEach(b=>b.addEventListener('click', ()=>playWord(b)));
+
+function shuffleArray(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+function setupDragFill(bankId, sentId){
+  const bank = document.getElementById(bankId);
+  const sc = document.getElementById(sentId);
+  if(!bank || !sc) return;
+  shuffleArray(Array.from(bank.children)).forEach(c=>bank.appendChild(c));
+  shuffleArray(Array.from(sc.children)).forEach(s=>sc.appendChild(s));
+  let selected = null;
+  bank.querySelectorAll('.chip').forEach(chip=>{
+    chip.setAttribute('draggable','true');
+    chip.addEventListener('dragstart', e=>{
+      e.dataTransfer.setData('text/plain', chip.dataset.word);
+      e.dataTransfer.setData('chipid', chip.id);
+    });
+    chip.addEventListener('click', ()=>{
+      if(chip.classList.contains('used')) return;
+      if(selected) selected.classList.remove('selected');
+      selected = chip; chip.classList.add('selected');
+    });
+  });
+  sc.querySelectorAll('.blank').forEach(blank=>{
+    blank.addEventListener('dragover', e=>e.preventDefault());
+    blank.addEventListener('drop', e=>{
+      e.preventDefault();
+      const word = e.dataTransfer.getData('text/plain');
+      const chipId = e.dataTransfer.getData('chipid');
+      dropWord(blank, word, chipId);
+    });
+    blank.addEventListener('click', ()=>{
+      if(!selected || blank.classList.contains('filled')) return;
+      dropWord(blank, selected.dataset.word, selected.id);
+    });
+  });
+  function dropWord(blank, word, chipId){
+    blank.textContent = word;
+    blank.classList.add('filled');
+    blank.dataset.given = word;
+    const chip = document.getElementById(chipId);
+    if(chip){ chip.classList.add('used'); chip.classList.remove('selected'); }
+    selected = null;
+  }
+}
+setupDragFill('l3-gap-bank','l3-gap-sentences');
+
+function checkGaps(sentId, resultId){
+  const sc = document.getElementById(sentId);
+  let correct=0, total=0;
+  sc.querySelectorAll('.blank').forEach(b=>{
+    total++;
+    const given=(b.dataset.given||'').toLowerCase().trim();
+    const ans=b.dataset.answer.toLowerCase().trim();
+    if(given===ans){ b.classList.add('correct'); b.classList.remove('incorrect'); correct++; }
+    else { b.classList.add('incorrect'); b.classList.remove('correct'); }
+  });
+  document.getElementById(resultId).textContent = correct+' / '+total+' correct';
+}
+
+function toggleReveal(id){ document.getElementById(id).classList.toggle('show'); }
+</script>
+</body>
+</html>

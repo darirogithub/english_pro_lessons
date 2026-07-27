@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 3 · Lesson 2 — It's a Long Story!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--page-bg:#EDE7D9;--text:#484646;--heading:#004F8E;--plashka-bg:#B8A5D2;--plashka-text:#261736;--plashka-light:#EDE7D9;--card-fill:#EDE7D9;--hairline:rgba(72,70,70,.25);--correct-text:#2F6B3A;--correct-bg:#E4EFE3;--correct-border:#4E7C59;--incorrect-text:#8B2E2E;--incorrect-bg:#F7E5E3;--incorrect-border:#B0413E;}
+*{box-sizing:border-box;}
+body{font-family:'Nunito Sans',sans-serif;background:var(--page-bg);color:var(--text);margin:0;line-height:1.65;}
+h1,h2,h3{font-family:'Oswald',sans-serif;font-weight:600;letter-spacing:.02em;color:var(--heading);}
+.nav-lessons{display:flex;gap:8px;flex-wrap:wrap;padding:14px 24px;background:var(--plashka-bg);}
+.nav-lessons a{color:var(--plashka-text);text-decoration:none;font-weight:700;padding:6px 12px;border-radius:6px;font-size:.9em;}
+.nav-lessons a.active{background:var(--heading);color:var(--plashka-light);}
+header.hero{background:var(--plashka-bg);color:var(--plashka-text);padding:44px 30px;}
+header.hero .eyebrow{background:var(--heading);color:var(--plashka-light);display:inline-block;padding:4px 14px;border-radius:20px;font-weight:700;font-size:.8em;margin-bottom:10px;}
+header.hero h1{color:var(--plashka-text);margin:6px 0;font-size:2.3em;}
+header.hero p{margin:0;font-size:1.05em;opacity:.95;}
+.container{max-width:920px;margin:0 auto;padding:10px 24px 60px;}
+section{background:#fff;border:1px solid var(--hairline);border-radius:14px;padding:26px 30px;margin:28px 0;}
+section h2{border-bottom:3px solid var(--plashka-bg);padding-bottom:10px;margin-top:0;}
+section h3{color:var(--heading);margin-bottom:6px;}
+.badge{background:var(--plashka-bg);color:var(--plashka-text);padding:2px 10px;border-radius:12px;font-size:.72em;font-weight:700;margin-left:8px;vertical-align:middle;}
+table.vocab{width:100%;border-collapse:collapse;margin-top:10px;}
+table.vocab th{background:var(--card-fill);text-align:left;padding:10px;}
+table.vocab td{padding:10px;border-bottom:1px solid var(--hairline);vertical-align:top;}
+.play-btn{background:var(--plashka-bg);color:var(--plashka-text);border:none;border-radius:50%;width:34px;height:34px;cursor:pointer;font-size:1em;flex-shrink:0;}
+.play-btn:hover{opacity:.85;}
+.media-embed iframe{width:100%;height:80px;border:none;border-radius:10px;display:block;}
+.reading-text{background:var(--card-fill);border-left:5px solid var(--heading);padding:20px 24px;border-radius:8px;font-size:1.02em;color:var(--text);}
+.word-bank{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0;padding:16px;background:var(--plashka-bg);border-radius:10px;min-height:54px;}
+.chip{background:var(--card-fill);color:var(--plashka-text);padding:8px 16px;border-radius:20px;font-weight:700;cursor:grab;user-select:none;border:none;}
+.chip.used{opacity:.25;cursor:not-allowed;}
+.chip.selected{background:var(--heading);color:var(--plashka-light);}
+.sentence{margin:12px 0;}
+.blank{display:inline-block;min-width:120px;border-bottom:3px dashed var(--heading);padding:2px 10px;font-weight:700;color:var(--heading);cursor:pointer;text-align:center;}
+.blank.filled{border-bottom-style:solid;}
+.blank.correct{color:var(--correct-text);background:var(--correct-bg);border-color:var(--correct-border);}
+.blank.incorrect{color:var(--incorrect-text);background:var(--incorrect-bg);border-color:var(--incorrect-border);}
+input.gap{width:170px;padding:5px 8px;border:2px solid var(--hairline);border-radius:6px;font-family:'Nunito Sans',sans-serif;font-size:.95em;}
+select.gap{padding:5px 8px;border:2px solid var(--hairline);border-radius:6px;font-family:'Nunito Sans',sans-serif;font-size:.95em;font-weight:700;}
+.btn{background:var(--plashka-bg);color:var(--plashka-text);border:none;padding:10px 22px;border-radius:8px;font-weight:700;cursor:pointer;font-size:.95em;margin:10px 8px 0 0;}
+.btn:hover{opacity:.9;}
+.btn.secondary{background:var(--heading);color:var(--plashka-light);}
+.result-line{font-weight:700;margin-top:8px;}
+.reveal{display:none;background:var(--plashka-bg);color:var(--plashka-text);border-left:4px solid var(--heading);padding:14px 18px;margin-top:12px;border-radius:6px;}
+.reveal.show{display:block;}
+.tf-row{display:flex;align-items:center;gap:16px;padding:10px 0;border-bottom:1px solid var(--hairline);flex-wrap:wrap;}
+.tf-row .stmt{flex:1;min-width:200px;}
+.tf-row label{cursor:pointer;margin-right:6px;font-weight:700;}
+.speaking-q{margin:12px 0;padding:10px 0;border-bottom:1px dashed var(--hairline);}
+.speaking-q b{color:var(--heading);}
+img.lesson-photo{width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:14px 0;}
+.debate-box{background:var(--heading);color:var(--plashka-light);border-radius:10px;padding:22px;}
+.debate-box h3{color:var(--plashka-bg);margin-top:0;}
+.debate-box .phrase-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;}
+.debate-box .phrase-col{background:rgba(255,255,255,.12);padding:12px 16px;border-radius:8px;}
+.debate-box .phrase-col h4{color:var(--plashka-bg);margin:0 0 8px;}
+footer{text-align:center;padding:24px;background:var(--plashka-bg);color:var(--plashka-text);font-size:.85em;}
+.grammar-box{background:var(--card-fill);border:2px solid var(--plashka-bg);border-radius:10px;padding:18px 22px;margin-bottom:18px;color:var(--text);}
+.grammar-box h4{margin-top:0;color:var(--heading);}
+.ex-block{border-top:1px dashed var(--hairline);padding-top:18px;margin-top:18px;}
+.ex-block h3{margin-bottom:4px;}
+.timeline{background:var(--card-fill);border-radius:10px;padding:16px 20px;margin:12px 0;}
+.timeline div{padding:6px 0;border-bottom:1px dotted var(--hairline);}
+.role-card{border:2px dashed var(--heading);border-radius:10px;padding:16px 20px;margin:12px 0;background:var(--card-fill);}
+textarea.story-box{width:100%;min-height:110px;border:2px solid var(--hairline);border-radius:8px;padding:10px;font-family:'Nunito Sans',sans-serif;font-size:.95em;}
+@media(max-width:600px){.debate-box .phrase-grid{grid-template-columns:1fr;}}
+@media print{.no-print{display:none;}.nav-lessons{display:none;}}
+</style>
+</head>
+<body>
+
+<nav class="nav-lessons no-print">
+<a href="Lesson1_No_Place_Like_Home.html">1 · No Place Like Home</a>
+<a class="active" href="Lesson2_Its_a_Long_Story.html">2 · It's a Long Story!</a>
+<a href="Lesson3_Out_of_Sight_of_Land.html">3 · Out of Sight of Land</a>
+<a href="Lesson4_Fixing_Misunderstandings.html">4 · Fixing Misunderstandings</a>
+<a href="Lesson5_Getting_Away_from_the_Crowd.html">5 · Getting Away from the Crowd</a>
+</nav>
+
+<header class="hero">
+<div class="eyebrow">Unit 3 · Travel &amp; Discovery · Lesson 2 of 5 · Grammar focus</div>
+<h1>It's a Long Story!</h1>
+<p>Narrative tenses through real travel stories — grammar-heavy lesson (B1+/B2)</p>
+</header>
+
+<div class="container">
+
+<section>
+<h2>🎧 Listening: Andrej's story</h2>
+<p>Andrej Gajić, a National Geographic Explorer, tells a story about a memorable journey in Hurghada, Egypt.</p>
+<div class="media-embed"><iframe src="https://drive.google.com/file/d/1l3qsR7r-vONEEBYjwboAQ4RzaZ5zhoXz/preview" allow="autoplay"></iframe></div>
+<p><b>First listen:</b> choose the best title for his story — a) A dangerous situation b) The tourist trap c) New friends d) Happy to be lost</p>
+</section>
+
+<section id="grammar-section">
+<h2>📚 Grammar: Narrative tenses <span class="badge">7 exercises</span></h2>
+<div class="grammar-box">
+<h4>Past simple</h4><p>Completed events in the past / main events of a story. <i>I saw a small souvenir shop.</i></p>
+<h4>Past continuous</h4><p>Events in progress at a specific past moment. <i>I was walking from the hotel when …</i></p>
+<h4>Past perfect simple</h4><p>Events that happened <u>before</u> the main event; emphasizes completion. <i>The salesman had brought out what looked like a wooden object.</i></p>
+<h4>Past perfect continuous</h4><p>Longer actions in progress before the main event; emphasizes duration. <i>I'd been studying the sharks, skates and rays.</i></p>
+</div>
+
+<div class="ex-block">
+<h3>Exercise 1 — Andrej's story (listen &amp; complete)</h3>
+<p>Listen to the audio above and complete the sentences with the correct form of the verb in brackets.</p>
+<div id="ex1">
+<p class="sentence">1. The story <input class="gap" data-answer="happened"> (happen) eight years ago in Hurghada, Egypt.</p>
+<p class="sentence">2. Andrej <input class="gap" data-answer="had been studying"> (study) sharks.</p>
+<p class="sentence">3. He <input class="gap" data-answer="was walking"> (walk) from the hotel when he <input class="gap" data-answer="saw"> (see) a small souvenir shop.</p>
+<p class="sentence">4. He was frightened because the men <input class="gap" data-answer="had almost completely closed"> (close) the windows.</p>
+<p class="sentence">5. For the next two weeks, Andrej <input class="gap" data-answer="visited"> (visit) them for some Egyptian tea.</p>
+</div>
+<button class="btn" onclick="checkInputs('ex1','ex1-result')">Check</button>
+<div class="result-line" id="ex1-result"></div>
+</div>
+
+<div class="ex-block">
+<h3>Exercise 2 — Ellie de Castro's story</h3>
+<p>Complete the story with the correct form of the verbs in brackets. Sometimes more than one tense is possible.</p>
+<div id="ex2" class="reading-text">
+<p>Two years ago, my parents and I went on a road trip to Kiangan, Philippines. I <input class="gap" data-answer="had been going"> (go) there for the last few years for a project I <input class="gap" data-answer="was working on"> (work on) and my parents <input class="gap" data-answer="wanted"> (want) to see the place I <input class="gap" data-answer="had been talking"> (talk) about so much. While my dad was stuffing our bags with snacks and supplies, my mum and I <input class="gap" data-answer="raced"> (race) to the car. In our family, the first person to sit down gets to choose the music on the radio! We had been expecting the journey to take about seven hours, but we <input class="gap" data-answer="had forgotten" data-alt="forgot"> (forget) that it was the last weekend before Christmas. Everyone <input class="gap" data-answer="was driving"> (drive) out of the city back to their homes. We got there after sunset – the drive <input class="gap" data-answer="had taken" data-alt="took"> (take) fourteen hours! The next day, we <input class="gap" data-answer="went"> (go) to the Education Centre where I work. My parents were disappointed that they hadn't been able to meet the people I work with. On our last day, we <input class="gap" data-answer="dropped by"> (drop by) the centre again and, this time, the place was full of people! While I sat <input class="gap" data-answer="watching"> (watch) them, I was so happy to see my two homes come together.</p>
+</div>
+<button class="btn" onclick="checkInputs('ex2','ex2-result')">Check</button>
+<div class="result-line" id="ex2-result"></div>
+</div>
+
+<div class="ex-block">
+<h3>Exercise 3 — Choose the correct option (a trip to Granada)</h3>
+<div id="ex3" class="reading-text">
+<p>Ever since I was a child, I
+<select class="gap" data-answer="had dreamed"><option value="">choose</option><option>was dreaming</option><option>had dreamed</option></select>
+of visiting Granada. I
+<select class="gap" data-answer="wanted"><option value="">choose</option><option>wanted</option><option>was wanting</option></select>
+to explore the narrow winding streets of the Albaicín, just as my mother
+<select class="gap" data-answer="had done"><option value="">choose</option><option>had done</option><option>was doing</option></select>
+when she was in her twenties. After my plane
+<select class="gap" data-answer="landed"><option value="">choose</option><option>landed</option><option>had been landing</option></select>
+in Madrid, I
+<select class="gap" data-answer="had"><option value="">choose</option><option>had</option><option>was having</option></select>
+to take a five-hour bus ride through the dusty Spanish countryside. The trip
+<select class="gap" data-answer="was made"><option value="">choose</option><option>has been made</option><option>was made</option></select>
+longer by frequent stops in small villages that
+<select class="gap" data-answer="had been lying"><option value="">choose</option><option>had been lying</option><option>lay</option></select>
+hidden amongst miles of olive groves for centuries. Eventually, we
+<select class="gap" data-answer="reached"><option value="">choose</option><option>had reached</option><option>reached</option></select>
+my destination. As my bus
+<select class="gap" data-answer="was pulling"><option value="">choose</option><option>had been pulling</option><option>was pulling</option></select>
+into the city, I caught a glimpse of the sun setting. I
+<select class="gap" data-answer="had arrived"><option value="">choose</option><option>had arrived</option><option>was arriving</option></select>
+.</p>
+</div>
+<button class="btn" onclick="checkInputs('ex3','ex3-result')">Check</button>
+<div class="result-line" id="ex3-result"></div>
+</div>
+
+<div class="ex-block">
+<h3>Exercise 4 — Complete with the correct narrative tense</h3>
+<div id="ex4">
+<p class="sentence">1. We <input class="gap" data-answer="were walking"> (walk) to the train station when we <input class="gap" data-answer="came across"> (come across) an old antiques market.</p>
+<p class="sentence">2. More than two hundred people <input class="gap" data-answer="stopped by"> (stop by) the visitor centre yesterday. Perhaps one of them <input class="gap" data-answer="had found" data-alt="found"> (find) Divya's mobile phone.</p>
+<p class="sentence">3. Beatrice <input class="gap" data-answer="had been looking forward to"> (look forward to) her trip for months, so she <input class="gap" data-answer="felt"> (feel) very upset when the airline cancelled her flight.</p>
+<p class="sentence">4. After I <input class="gap" data-answer="had become"> (become) interested in archaeology, I <input class="gap" data-answer="decided"> (decide) to visit Pompeii.</p>
+</div>
+<button class="btn" onclick="checkInputs('ex4','ex4-result')">Check</button>
+<div class="result-line" id="ex4-result"></div>
+</div>
+
+<div class="ex-block">
+<h3>Exercise 5 — Verbs in brackets (a new travel mishap story)</h3>
+<div id="ex5" class="reading-text">
+<p>Last summer, Marta <input class="gap" data-answer="travelled"> (travel) to Lisbon for a long weekend. She <input class="gap" data-answer="had been dreaming"> (dream) about the city ever since she <input class="gap" data-answer="had read"> (read) a novel set there as a teenager. When she <input class="gap" data-answer="arrived"> (arrive) at the airport, she realised she <input class="gap" data-answer="had forgotten"> (forget) her hotel confirmation at home. While she <input class="gap" data-answer="was waiting"> (wait) in the taxi queue, a stranger <input class="gap" data-answer="offered"> (offer) to share a cab. By the time they <input class="gap" data-answer="had reached" data-alt="reached"> (reach) the old town, they were already good friends.</p>
+</div>
+<button class="btn" onclick="checkInputs('ex5','ex5-result')">Check</button>
+<div class="result-line" id="ex5-result"></div>
+</div>
+
+<div class="ex-block">
+<h3>Exercise 6 — Build a story from a timeline</h3>
+<p>Turn this timeline into one flowing story. You'll need to choose which events are <b>background</b> (past continuous), which happened <b>before</b> (past perfect / past perfect continuous), and which are the <b>main events</b> (past simple).</p>
+<div class="timeline">
+<div>6:45am — the alarm doesn't go off</div>
+<div>7:10am — running to the station, still half asleep</div>
+<div>7:15am — miss the train by 30 seconds</div>
+<div>7:20am — bump into an old school friend on the platform, haven't seen them in 10 years</div>
+<div>7:45am — take the next train together, talking the whole way</div>
+<div>9:00am — the friend mentions a work conference — turns out it's the wrong building you both walked into</div>
+<div>9:30am — you end up giving a 5-minute talk to a room of strangers who think you're the guest speaker</div>
+</div>
+<textarea class="story-box" placeholder="Write your story here, using all four narrative tenses at least once…"></textarea>
+</div>
+
+<div class="ex-block">
+<h3>Exercise 7 — Tell a story from a role card</h3>
+<p>Pick one card. Prepare for 2 minutes, then tell your story to a partner. Try to use every tense on the card at least once.</p>
+<div class="role-card"><b>Card A — Lost in Marrakech</b><br>You're a solo backpacker who got lost in the medina at night. Use: <i>past continuous</i> (what you were doing when you realised), <i>past perfect</i> (what had already happened before that), <i>past simple</i> (what you finally did). Try to include: <i>set about, head out, wander</i>.</div>
+<div class="role-card"><b>Card B — The missed connection</b><br>You missed a flight connection because of a delay. Use: <i>past perfect continuous</i> (how long you'd been waiting), <i>past simple</i> (the main events), <i>past continuous</i> (background action at the gate). Try to include: <i>eventually, fortunately, accidentally</i>.</div>
+<div class="role-card"><b>Card C — An unexpected guest</b><br>A stranger ended up staying with your family for a night during a storm. Use all four narrative tenses. Try to include: <i>tag along, fond of, unexpectedly</i>.</div>
+<div class="role-card"><b>Card D — The wrong souvenir</b><br>You bought something at a market thinking it was one thing, and it turned out to be something completely different. Use all four narrative tenses. Try to include: <i>souvenir, assume, accidentally</i>.</div>
+</div>
+</section>
+
+<section>
+<h2>🔊 Vocabulary <span class="badge">click to hear it</span></h2>
+<table class="vocab">
+<tr><th></th><th>Word / phrase</th><th>Definition</th><th>Example</th></tr>
+<tr><td><button class="play-btn" data-word="narrative">🔊</button></td><td><b>narrative</b> (adj)</td><td>to do with telling stories</td><td>Narrative tenses help you tell a personal story clearly.</td></tr>
+<tr><td><button class="play-btn" data-word="souvenir">🔊</button></td><td><b>souvenir</b></td><td>an item bought on holiday to remember a place</td><td>Imogen always buys a souvenir on holiday.</td></tr>
+<tr><td><button class="play-btn" data-word="papyrus">🔊</button></td><td><b>papyrus</b></td><td>ancient paper made from a plant</td><td>Egyptians used to write on papyrus.</td></tr>
+<tr><td><button class="play-btn" data-word="emphasize">🔊</button></td><td><b>emphasize</b></td><td>to give something special importance</td><td>Airport announcements emphasize keeping your bags with you.</td></tr>
+<tr><td><button class="play-btn" data-word="road trip">🔊</button></td><td><b>road trip</b></td><td>a holiday by car where the drive is part of the fun</td><td>Blair would love a road trip along the coast of Chile.</td></tr>
+<tr><td><button class="play-btn" data-word="stuff">🔊</button></td><td><b>stuff</b> (v)</td><td>to force something into a bag or case</td><td>Beth tried stuffing her coat into the suitcase.</td></tr>
+<tr><td><button class="play-btn" data-word="supply">🔊</button></td><td><b>supply</b></td><td>the amount of something you need for a trip</td><td>Take enough food supplies for the long train ride.</td></tr>
+<tr><td><button class="play-btn" data-word="eventually">🔊</button></td><td><b>eventually</b></td><td>in the end</td><td>After 16 hours, Maja eventually arrived in Shanghai.</td></tr>
+<tr><td><button class="play-btn" data-word="unexpectedly">🔊</button></td><td><b>unexpectedly</b></td><td>happening when nobody thought it would</td><td>The bus stopped unexpectedly, and Bronwen lost her balance.</td></tr>
+<tr><td><button class="play-btn" data-word="fortunately">🔊</button></td><td><b>fortunately</b></td><td>luckily</td><td>Fortunately, the bus was late too.</td></tr>
+<tr><td><button class="play-btn" data-word="accidentally">🔊</button></td><td><b>accidentally</b></td><td>happening without being planned</td><td>Tim accidentally dropped his camera.</td></tr>
+</table>
+
+<h3 style="margin-top:24px;">Clear voice: pronouncing groups of consonants</h3>
+<p>Listen and practise saying these adverbs — pay attention to the consonant clusters (e.g. even<u>tu</u>ally, su<u>rp</u>risingly).</p>
+<div class="media-embed"><iframe src="https://drive.google.com/file/d/1JNh1tDxJ2uWK3HgBj0jxMwYlrUzRgvsK/preview" allow="autoplay"></iframe></div>
+<div class="word-bank">
+<span class="chip" style="cursor:pointer;" onclick="playWord(this)" data-word="eventually">eventually</span>
+<span class="chip" style="cursor:pointer;" onclick="playWord(this)" data-word="surprisingly">surprisingly</span>
+<span class="chip" style="cursor:pointer;" onclick="playWord(this)" data-word="interestingly">interestingly</span>
+<span class="chip" style="cursor:pointer;" onclick="playWord(this)" data-word="unexpectedly">unexpectedly</span>
+<span class="chip" style="cursor:pointer;" onclick="playWord(this)" data-word="fortunately">fortunately</span>
+<span class="chip" style="cursor:pointer;" onclick="playWord(this)" data-word="accidentally">accidentally</span>
+</div>
+</section>
+
+<section>
+<h2>✏️ Paraphrase it</h2>
+<p>Rewrite each sentence, replacing the underlined words with a word from the vocabulary list. One word is extra.</p>
+<ol>
+<li>She brought back a small <u>keepsake item</u> from every country she visited.</li>
+<li>He made sure to <u>give special importance to</u> the safety instructions before takeoff.</li>
+<li>They packed the car and set off on a two-week <u>car-based holiday adventure</u>.</li>
+<li>She tried to <u>force</u> the extra jumper into her already-full backpack.</li>
+<li>After hours of delay, we <u>finally, in the end</u> boarded the plane.</li>
+<li><u>Luckily</u>, the pharmacy was still open when we landed.</li>
+</ol>
+<button class="btn" onclick="toggleReveal('l2-para-answers')">Show answers</button>
+<div class="reveal" id="l2-para-answers">1. souvenir &nbsp;•&nbsp; 2. emphasize &nbsp;•&nbsp; 3. road trip &nbsp;•&nbsp; 4. stuff &nbsp;•&nbsp; 5. eventually &nbsp;•&nbsp; 6. fortunately &nbsp;(extra word: papyrus)</div>
+</section>
+
+<section>
+<h2>🙋 True or False — about YOU</h2>
+<div class="tf-row"><span class="stmt">1. I always bring back a <b>souvenir</b> from every trip, even short ones.</span><label><input type="radio" name="t1">T</label><label><input type="radio" name="t1">F</label></div>
+<div class="tf-row"><span class="stmt">2. I've been on a <b>road trip</b> that lasted more than 8 hours in a car.</span><label><input type="radio" name="t2">T</label><label><input type="radio" name="t2">F</label></div>
+<div class="tf-row"><span class="stmt">3. I've <b>accidentally</b> booked the wrong date, city or ticket at least once.</span><label><input type="radio" name="t3">T</label><label><input type="radio" name="t3">F</label></div>
+<div class="tf-row"><span class="stmt">4. Something has happened to me <b>unexpectedly</b> while travelling that turned out great.</span><label><input type="radio" name="t4">T</label><label><input type="radio" name="t4">F</label></div>
+<div class="tf-row"><span class="stmt">5. I always <b>stuff</b> one bag too full and have to sit on it to close it.</span><label><input type="radio" name="t5">T</label><label><input type="radio" name="t5">F</label></div>
+<p style="font-style:italic;">Compare answers with a partner — tell the story behind at least one "true".</p>
+</section>
+
+<section>
+<h2>🖼️ Describe the picture</h2>
+<img class="lesson-photo" src="https://commons.wikimedia.org/wiki/Special:FilePath/Hurghada_The_Grand_Resort.jpg" alt="A Red Sea resort beach in Hurghada, Egypt" onerror="this.style.display='none'; document.getElementById('l2-img-fallback').style.display='block';">
+<p id="l2-img-fallback" style="display:none;font-style:italic;">(Picture: a Red Sea resort beach in Hurghada, Egypt — sun loungers, palm trees, turquoise water.)</p>
+<p>Describe the picture using at least 3 vocabulary words AND at least 2 narrative tenses — imagine you're telling a partner a short story that happened there (e.g. "I was lying on the beach when I suddenly noticed my souvenir bag had disappeared…").</p>
+</section>
+
+<section>
+<h2>🧩 Fill in the gaps <span class="badge">drag the words — order shuffles every time</span></h2>
+<div class="word-bank" id="l2-gap-bank">
+<span class="chip" id="g1" data-word="souvenir">souvenir</span>
+<span class="chip" id="g2" data-word="road trip">road trip</span>
+<span class="chip" id="g3" data-word="stuff">stuff</span>
+<span class="chip" id="g4" data-word="eventually">eventually</span>
+<span class="chip" id="g5" data-word="unexpectedly">unexpectedly</span>
+<span class="chip" id="g6" data-word="fortunately">fortunately</span>
+<span class="chip" id="g7" data-word="accidentally">accidentally</span>
+<span class="chip" id="g8" data-word="emphasize">emphasize</span>
+</div>
+<div id="l2-gap-sentences">
+<p class="sentence">1. I bought a tiny hand-carved <span class="blank" data-answer="souvenir"></span> at the market for my grandmother.</p>
+<p class="sentence">2. We planned a three-day <span class="blank" data-answer="road trip"></span> along the coast.</p>
+<p class="sentence">3. He tried to <span class="blank" data-answer="stuff"></span> three weeks of clothes into one carry-on bag.</p>
+<p class="sentence">4. After four connecting flights, we <span class="blank" data-answer="eventually"></span> reached the island.</p>
+<p class="sentence">5. The whole plan changed <span class="blank" data-answer="unexpectedly"></span> when the ferry was cancelled.</p>
+<p class="sentence">6. <span class="blank" data-answer="fortunately"></span>, a local family invited us in out of the rain.</p>
+<p class="sentence">7. I <span class="blank" data-answer="accidentally"></span> left my passport in the hotel safe.</p>
+<p class="sentence">8. The tour guide wanted to <span class="blank" data-answer="emphasize"></span> how old the ruins really were.</p>
+</div>
+<button class="btn" onclick="checkGaps('l2-gap-sentences','l2-gap-result')">Check answers</button>
+<button class="btn secondary" onclick="location.reload()">Reshuffle</button>
+<div class="result-line" id="l2-gap-result"></div>
+</section>
+
+<section>
+<h2>🗣️ Speaking — answer using the word in bold</h2>
+<div class="speaking-q">1. What's the strangest <b>souvenir</b> you've ever bought or received?</div>
+<div class="speaking-q">2. Have you ever been on a long <b>road trip</b>? What happened?</div>
+<div class="speaking-q">3. What's the hardest thing you've ever had to <b>stuff</b> into a suitcase?</div>
+<div class="speaking-q">4. Tell me about a time something went wrong, but <b>fortunately</b> it worked out fine.</div>
+<div class="speaking-q">5. Have you ever <b>accidentally</b> ended up somewhere you didn't plan to be?</div>
+<div class="speaking-q">6. Describe a plan that changed <b>unexpectedly</b> — for better or worse.</div>
+</section>
+
+<section>
+<div class="debate-box">
+<h3>⚖️ Debate</h3>
+<p style="font-size:1.1em;font-weight:700;">Motion: "Sharing every trip on social media ruins the real travel experience."</p>
+<p>Prepare for 5 minutes using the narrative tenses and vocabulary from this lesson (tell a real or invented short story as evidence), then debate for 8 minutes.</p>
+<div class="phrase-grid">
+<div class="phrase-col"><h4>Useful language — arguing</h4>
+I'd argue that…<br>The main issue with this is…<br>Take, for example, the time when…<br>There's no denying that…</div>
+<div class="phrase-col"><h4>Useful language — responding</h4>
+I see your point, but…<br>That's true up to a point, however…<br>On the other hand, …<br>I'm not convinced that…</div>
+</div>
+</div>
+</section>
+
+</div>
+
+<footer>Unit 3 · Voices Upper-Intermediate — Lesson 2 of 5 · Built for Darina's classroom</footer>
+
+<script>
+function playWord(el){
+  const w = el.getAttribute('data-word');
+  const u = new SpeechSynthesisUtterance(w);
+  u.lang = 'en-GB'; u.rate = 0.9;
+  speechSynthesis.cancel(); speechSynthesis.speak(u);
+}
+document.querySelectorAll('.play-btn').forEach(b=>b.addEventListener('click', ()=>playWord(b)));
+
+function shuffleArray(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+function setupDragFill(bankId, sentId){
+  const bank = document.getElementById(bankId);
+  const sc = document.getElementById(sentId);
+  if(!bank || !sc) return;
+  shuffleArray(Array.from(bank.children)).forEach(c=>bank.appendChild(c));
+  shuffleArray(Array.from(sc.children)).forEach(s=>sc.appendChild(s));
+  let selected = null;
+  bank.querySelectorAll('.chip').forEach(chip=>{
+    chip.setAttribute('draggable','true');
+    chip.addEventListener('dragstart', e=>{
+      e.dataTransfer.setData('text/plain', chip.dataset.word);
+      e.dataTransfer.setData('chipid', chip.id);
+    });
+    chip.addEventListener('click', ()=>{
+      if(chip.classList.contains('used')) return;
+      if(selected) selected.classList.remove('selected');
+      selected = chip; chip.classList.add('selected');
+    });
+  });
+  sc.querySelectorAll('.blank').forEach(blank=>{
+    blank.addEventListener('dragover', e=>e.preventDefault());
+    blank.addEventListener('drop', e=>{
+      e.preventDefault();
+      const word = e.dataTransfer.getData('text/plain');
+      const chipId = e.dataTransfer.getData('chipid');
+      dropWord(blank, word, chipId);
+    });
+    blank.addEventListener('click', ()=>{
+      if(!selected || blank.classList.contains('filled')) return;
+      dropWord(blank, selected.dataset.word, selected.id);
+    });
+  });
+  function dropWord(blank, word, chipId){
+    blank.textContent = word;
+    blank.classList.add('filled');
+    blank.dataset.given = word;
+    const chip = document.getElementById(chipId);
+    if(chip){ chip.classList.add('used'); chip.classList.remove('selected'); }
+    selected = null;
+  }
+}
+setupDragFill('l2-gap-bank','l2-gap-sentences');
+
+function checkGaps(sentId, resultId){
+  const sc = document.getElementById(sentId);
+  let correct=0, total=0;
+  sc.querySelectorAll('.blank').forEach(b=>{
+    total++;
+    const given=(b.dataset.given||'').toLowerCase().trim();
+    const ans=b.dataset.answer.toLowerCase().trim();
+    if(given===ans){ b.classList.add('correct'); b.classList.remove('incorrect'); correct++; }
+    else { b.classList.add('incorrect'); b.classList.remove('correct'); }
+  });
+  document.getElementById(resultId).textContent = correct+' / '+total+' correct';
+}
+
+function toggleReveal(id){ document.getElementById(id).classList.toggle('show'); }
+
+function checkInputs(containerId, resultId){
+  const c = document.getElementById(containerId);
+  let correct=0, total=0;
+  c.querySelectorAll('input.gap, select.gap').forEach(inp=>{
+    total++;
+    const ans = (inp.dataset.answer||'').toLowerCase().trim();
+    const alt = (inp.dataset.alt||'').toLowerCase().trim();
+    const val = (inp.value||'').toLowerCase().trim();
+    if(val===ans || (alt && val===alt)){
+      inp.style.borderColor='#4E7C59'; inp.style.background='#E4EFE3'; correct++;
+    } else {
+      inp.style.borderColor='#B0413E'; inp.style.background='#F7E5E3';
+    }
+  });
+  document.getElementById(resultId).textContent = correct+' / '+total+' correct';
+}
+</script>
+</body>
+</html>

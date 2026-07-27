@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 3 · Lesson 5 — Getting Away from the Crowd</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--page-bg:#EDE7D9;--text:#484646;--heading:#004F8E;--plashka-bg:#B8A5D2;--plashka-text:#261736;--plashka-light:#EDE7D9;--card-fill:#EDE7D9;--hairline:rgba(72,70,70,.25);--correct-text:#2F6B3A;--correct-bg:#E4EFE3;--correct-border:#4E7C59;--incorrect-text:#8B2E2E;--incorrect-bg:#F7E5E3;--incorrect-border:#B0413E;}
+*{box-sizing:border-box;}
+body{font-family:'Nunito Sans',sans-serif;background:var(--page-bg);color:var(--text);margin:0;line-height:1.65;}
+h1,h2,h3{font-family:'Oswald',sans-serif;font-weight:600;letter-spacing:.02em;color:var(--heading);}
+.nav-lessons{display:flex;gap:8px;flex-wrap:wrap;padding:14px 24px;background:var(--plashka-bg);}
+.nav-lessons a{color:var(--plashka-text);text-decoration:none;font-weight:700;padding:6px 12px;border-radius:6px;font-size:.9em;}
+.nav-lessons a.active{background:var(--heading);color:var(--plashka-light);}
+header.hero{background:var(--plashka-bg);color:var(--plashka-text);padding:44px 30px;}
+header.hero .eyebrow{background:var(--heading);color:var(--plashka-light);display:inline-block;padding:4px 14px;border-radius:20px;font-weight:700;font-size:.8em;margin-bottom:10px;}
+header.hero h1{color:var(--plashka-text);margin:6px 0;font-size:2.3em;}
+header.hero p{margin:0;font-size:1.05em;opacity:.95;}
+.container{max-width:920px;margin:0 auto;padding:10px 24px 60px;}
+section{background:#fff;border:1px solid var(--hairline);border-radius:14px;padding:26px 30px;margin:28px 0;}
+section h2{border-bottom:3px solid var(--plashka-bg);padding-bottom:10px;margin-top:0;}
+section h3{color:var(--heading);margin-bottom:6px;}
+.badge{background:var(--plashka-bg);color:var(--plashka-text);padding:2px 10px;border-radius:12px;font-size:.72em;font-weight:700;margin-left:8px;vertical-align:middle;}
+table.vocab{width:100%;border-collapse:collapse;margin-top:10px;}
+table.vocab th{background:var(--card-fill);text-align:left;padding:10px;}
+table.vocab td{padding:10px;border-bottom:1px solid var(--hairline);vertical-align:top;}
+.play-btn{background:var(--plashka-bg);color:var(--plashka-text);border:none;border-radius:50%;width:34px;height:34px;cursor:pointer;font-size:1em;flex-shrink:0;}
+.play-btn:hover{opacity:.85;}
+.reading-text{background:var(--card-fill);border-left:5px solid var(--heading);padding:20px 24px;border-radius:8px;font-size:1.02em;color:var(--text);}
+.reading-text h4{margin-top:0;color:var(--heading);}
+.word-bank{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0;padding:16px;background:var(--plashka-bg);border-radius:10px;min-height:54px;}
+.chip{background:var(--card-fill);color:var(--plashka-text);padding:8px 16px;border-radius:20px;font-weight:700;cursor:grab;user-select:none;border:none;}
+.chip.used{opacity:.25;cursor:not-allowed;}
+.chip.selected{background:var(--heading);color:var(--plashka-light);}
+.sentence{margin:12px 0;}
+.blank{display:inline-block;min-width:120px;border-bottom:3px dashed var(--heading);padding:2px 10px;font-weight:700;color:var(--heading);cursor:pointer;text-align:center;}
+.blank.filled{border-bottom-style:solid;}
+.blank.correct{color:var(--correct-text);background:var(--correct-bg);border-color:var(--correct-border);}
+.blank.incorrect{color:var(--incorrect-text);background:var(--incorrect-bg);border-color:var(--incorrect-border);}
+.btn{background:var(--plashka-bg);color:var(--plashka-text);border:none;padding:10px 22px;border-radius:8px;font-weight:700;cursor:pointer;font-size:.95em;margin:10px 8px 0 0;}
+.btn:hover{opacity:.9;}
+.btn.secondary{background:var(--heading);color:var(--plashka-light);}
+.result-line{font-weight:700;margin-top:8px;}
+.reveal{display:none;background:var(--plashka-bg);color:var(--plashka-text);border-left:4px solid var(--heading);padding:14px 18px;margin-top:12px;border-radius:6px;}
+.reveal.show{display:block;}
+.tf-row{display:flex;align-items:center;gap:16px;padding:10px 0;border-bottom:1px solid var(--hairline);flex-wrap:wrap;}
+.tf-row .stmt{flex:1;min-width:200px;}
+.tf-row label{cursor:pointer;margin-right:6px;font-weight:700;}
+.speaking-q{margin:12px 0;padding:10px 0;border-bottom:1px dashed var(--hairline);}
+.speaking-q b{color:var(--heading);}
+img.lesson-photo{width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:14px 0;}
+.debate-box{background:var(--heading);color:var(--plashka-light);border-radius:10px;padding:22px;}
+.debate-box h3{color:var(--plashka-bg);margin-top:0;}
+.debate-box .phrase-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;}
+.debate-box .phrase-col{background:rgba(255,255,255,.12);padding:12px 16px;border-radius:8px;}
+.debate-box .phrase-col h4{color:var(--plashka-bg);margin:0 0 8px;}
+.useful-lang{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;}
+.useful-lang .col{background:var(--card-fill);border-radius:10px;padding:14px 16px;}
+.useful-lang h4{margin:0 0 8px;color:var(--heading);font-size:.95em;}
+.useful-lang p{margin:4px 0;font-size:.92em;}
+textarea.story-box{width:100%;min-height:160px;border:2px solid var(--hairline);border-radius:8px;padding:10px;font-family:'Nunito Sans',sans-serif;font-size:.95em;}
+.checklist label{display:block;margin:6px 0;}
+footer{text-align:center;padding:24px;background:var(--plashka-bg);color:var(--plashka-text);font-size:.85em;}
+@media(max-width:600px){.debate-box .phrase-grid,.useful-lang{grid-template-columns:1fr;}}
+@media print{.no-print{display:none;}.nav-lessons{display:none;}}
+</style>
+</head>
+<body>
+
+<nav class="nav-lessons no-print">
+<a href="Lesson1_No_Place_Like_Home.html">1 · No Place Like Home</a>
+<a href="Lesson2_Its_a_Long_Story.html">2 · It's a Long Story!</a>
+<a href="Lesson3_Out_of_Sight_of_Land.html">3 · Out of Sight of Land</a>
+<a href="Lesson4_Fixing_Misunderstandings.html">4 · Fixing Misunderstandings</a>
+<a class="active" href="Lesson5_Getting_Away_from_the_Crowd.html">5 · Getting Away from the Crowd</a>
+</nav>
+
+<header class="hero">
+<div class="eyebrow">Unit 3 · Travel &amp; Discovery · Lesson 5 of 5 · Writing focus</div>
+<h1>Getting Away from the Crowd</h1>
+<p>Descriptive language, recommendations, and writing a travel blog post (B1+/B2)</p>
+</header>
+
+<div class="container">
+
+<section>
+<h2>🗣️ Warm-up</h2>
+<div class="speaking-q">1. Which type of holiday would you prefer, and why — a) visiting friends/relatives b) camping in the mountains c) a trip to the beach d) backpacking alone or with a friend?</div>
+<div class="speaking-q">2. What other types of holiday can you think of?</div>
+<div class="speaking-q">3. What are the advantages of a) going on a package tour with a group b) travelling alone without a schedule?</div>
+</section>
+
+<section>
+<h2>📖 Reading: "Arriving at the end of the earth"</h2>
+<div class="reading-text">
+<p>Finally reached Santiago (read about my journey up through Spain here). From the bus station I headed to the flat where I was staying. A friendly welcome and just a five-minute walk from the old town. You could stay in a <i>pensión</i>, a small hotel, but a homestay is the perfect way to practise the language and at a reasonable price. What's more, my host, Señora Vásquez, made delicious <i>tarta de Santiago</i> — a local speciality cake with wonderful almond flavours. Definitely try one if you visit!</p>
+<p>The town is soaked in history and architecture but, with only three days, I had to prioritize. Señora Vásquez had predictable advice: 'You must go on a guided tour,' and 'Take an umbrella.' However, I didn't want to be slowed down so I went on a walking tour of my own. And thankfully, no need for that umbrella, though you should be aware that it can really pour down here.</p>
+<p>The highlight of the city for me had to be the stunning <i>Parque de Alameda</i>, where buskers played their guitars while I enjoyed the view. I'd visited Santiago's huge cathedral that morning but, even by 11 a.m., it was crammed with tourists. As with all tourist spots, I highly recommend you make it there as early as possible. I steered through the crowds into the narrow streets of the old town. I was exhausted when I got to the park.</p>
+<p>On my last day I took a bus to Finisterre, which means 'the end of the earth', the furthest point west in Spain. Dark clouds moved in from the ocean as I stared towards America. Finisterre was a dramatic spot to say <i>adiós</i> to the country and the perfect place to end up after an amazing trip.</p>
+<p>I'd love to hear about your trips that have concluded in dramatic or special places. Please leave a comment!</p>
+</div>
+
+<h3 style="margin-top:22px;">Discuss</h3>
+<div class="speaking-q">Three travellers are deciding whether to take this trip. <b>Piotr</b> just wants a few days in the sun and speaks fluent Spanish. <b>Natsuki</b> loves meeting locals and seeing as much as possible on a small budget. <b>Karinna</b> wants to learn about Spanish culture and history, and loves cooking and photography. Who would be most interested in this trip — and why?</div>
+
+<h3 style="margin-top:20px;">Descriptive language</h3>
+<p>Match each word from the blog post to the plainer word it replaces.</p>
+<div id="l5-match">
+<p class="sentence">1. full of → <span class="blank" data-answer="soaked"></span></p>
+<p class="sentence">2. rain heavily → <span class="blank" data-answer="pour down"></span></p>
+<p class="sentence">3. beautiful → <span class="blank" data-answer="stunning"></span></p>
+<p class="sentence">4. big → <span class="blank" data-answer="huge"></span></p>
+<p class="sentence">5. full (of people) → <span class="blank" data-answer="crammed"></span></p>
+<p class="sentence">6. tired → <span class="blank" data-answer="exhausted"></span></p>
+</div>
+<div class="word-bank" id="l5-match-bank">
+<span class="chip" id="m1" data-word="soaked">soaked</span>
+<span class="chip" id="m2" data-word="pour down">pour down</span>
+<span class="chip" id="m3" data-word="stunning">stunning</span>
+<span class="chip" id="m4" data-word="huge">huge</span>
+<span class="chip" id="m5" data-word="crammed">crammed</span>
+<span class="chip" id="m6" data-word="exhausted">exhausted</span>
+</div>
+<button class="btn" onclick="checkGaps('l5-match','l5-match-result')">Check answers</button>
+<div class="result-line" id="l5-match-result"></div>
+</section>
+
+<section>
+<h2>🔊 Vocabulary <span class="badge">click to hear it</span></h2>
+<table class="vocab">
+<tr><th></th><th>Word / phrase</th><th>Definition</th><th>Example</th></tr>
+<tr><td><button class="play-btn" data-word="soaked in history">🔊</button></td><td><b>soaked (in history)</b></td><td>full of history</td><td>Rome and Paris are soaked in history.</td></tr>
+<tr><td><button class="play-btn" data-word="crammed">🔊</button></td><td><b>crammed</b></td><td>very full</td><td>Jan crammed her bag with as many books as possible.</td></tr>
+<tr><td><button class="play-btn" data-word="dramatic">🔊</button></td><td><b>dramatic</b></td><td>exciting and impressive</td><td>Graciela loved the dramatic view of the volcano.</td></tr>
+<tr><td><button class="play-btn" data-word="prioritize">🔊</button></td><td><b>prioritize</b></td><td>to make sure you do something before other things</td><td>Zara had to prioritize the cities she most wanted to see.</td></tr>
+<tr><td><button class="play-btn" data-word="predictable">🔊</button></td><td><b>predictable</b></td><td>expected, not surprising</td><td>It's predictable — the beaches are always crowded in July.</td></tr>
+<tr><td><button class="play-btn" data-word="backpacking">🔊</button></td><td><b>backpacking</b></td><td>travelling to many places with very little luggage</td><td>Jenna wants to go backpacking around South America.</td></tr>
+<tr><td><button class="play-btn" data-word="speciality">🔊</button></td><td><b>speciality</b></td><td>food or a product a place is known for</td><td>Maple syrup is a speciality of Canada.</td></tr>
+<tr><td><button class="play-btn" data-word="architecture">🔊</button></td><td><b>architecture</b></td><td>the study and practice of building design</td><td>The traditional architecture in Venezuela and Korea is very different.</td></tr>
+<tr><td><button class="play-btn" data-word="recommendation">🔊</button></td><td><b>recommendation</b></td><td>a suggestion or piece of advice</td><td>Dale asked Jim for a hiking recommendation.</td></tr>
+<tr><td><button class="play-btn" data-word="homestay">🔊</button></td><td><b>homestay</b></td><td>staying with a family to learn their language/culture</td><td>A homestay lets you live with a family while learning their culture.</td></tr>
+<tr><td><button class="play-btn" data-word="reasonable price">🔊</button></td><td><b>reasonable</b> (price)</td><td>fair</td><td>Dean felt the price was reasonable for a good hotel.</td></tr>
+<tr><td><button class="play-btn" data-word="pension small hotel">🔊</button></td><td><b>pension</b></td><td>a small hotel</td><td>Ellie prefers a pension because they have fewer guests.</td></tr>
+</table>
+</section>
+
+<section>
+<h2>✏️ Paraphrase it</h2>
+<p>Rewrite each sentence, replacing the underlined words with a word from the vocabulary list. One is extra.</p>
+<ol>
+<li>We had to <u>decide what to see first</u> because we only had two days.</li>
+<li>The old town is <u>completely full of</u> history — every street has a story.</li>
+<li>By 11am the cathedral was already <u>packed full of</u> tourists.</li>
+<li>The bakery is famous for its local <u>signature product</u> — a type of almond bread.</li>
+<li>Staying with a local family gave us a real <u>chance to live with a host family and learn the culture</u>.</li>
+<li>The price for the room felt completely <u>fair, not overpriced</u>.</li>
+</ol>
+<button class="btn" onclick="toggleReveal('l5-para-answers')">Show answers</button>
+<div class="reveal" id="l5-para-answers">1. prioritize &nbsp;•&nbsp; 2. soaked in &nbsp;•&nbsp; 3. crammed &nbsp;•&nbsp; 4. speciality &nbsp;•&nbsp; 5. homestay &nbsp;•&nbsp; 6. reasonable &nbsp;(extra word: predictable)</div>
+</section>
+
+<section>
+<h2>🙋 True or False — about YOU</h2>
+<div class="tf-row"><span class="stmt">1. I'd choose a <b>homestay</b> over a hotel if it meant practising the language.</span><label><input type="radio" name="t1">T</label><label><input type="radio" name="t1">F</label></div>
+<div class="tf-row"><span class="stmt">2. I always try to <b>prioritize</b> food over sightseeing when I travel.</span><label><input type="radio" name="t2">T</label><label><input type="radio" name="t2">F</label></div>
+<div class="tf-row"><span class="stmt">3. I've been somewhere so <b>crammed</b> with tourists that I left early.</span><label><input type="radio" name="t3">T</label><label><input type="radio" name="t3">F</label></div>
+<div class="tf-row"><span class="stmt">4. I've tried a local <b>speciality</b> dish that I didn't expect to like — and loved it.</span><label><input type="radio" name="t4">T</label><label><input type="radio" name="t4">F</label></div>
+<div class="tf-row"><span class="stmt">5. I've been on a <b>backpacking</b> trip, or would genuinely like to try one.</span><label><input type="radio" name="t5">T</label><label><input type="radio" name="t5">F</label></div>
+<p style="font-style:italic;">Compare with a partner — tell them about a place that was truly "soaked in history."</p>
+</section>
+
+<section>
+<h2>🖼️ Describe the picture</h2>
+<img class="lesson-photo" src="https://commons.wikimedia.org/wiki/Special:FilePath/Woman_in_Camino_de_Santiago.jpg" alt="A woman walking the Camino de Santiago pilgrim trail with a backpack" onerror="this.style.display='none'; document.getElementById('l5-img-fallback').style.display='block';">
+<p id="l5-img-fallback" style="display:none;font-style:italic;">(Picture: a woman with a backpack walking alone along the Camino de Santiago trail, surrounded by countryside.)</p>
+<p>Describe the picture using at least 4 words from today's vocabulary (<i>backpacking, dramatic, predictable, soaked in history...</i>) and imagine what she might recommend to another traveller thinking of doing the same walk.</p>
+</section>
+
+<section>
+<h2>🧩 Fill in the gaps <span class="badge">drag the words — order shuffles every time</span></h2>
+<div class="word-bank" id="l5-gap-bank">
+<span class="chip" id="g1" data-word="prioritize">prioritize</span>
+<span class="chip" id="g2" data-word="crammed">crammed</span>
+<span class="chip" id="g3" data-word="dramatic">dramatic</span>
+<span class="chip" id="g4" data-word="predictable">predictable</span>
+<span class="chip" id="g5" data-word="speciality">speciality</span>
+<span class="chip" id="g6" data-word="homestay">homestay</span>
+<span class="chip" id="g7" data-word="reasonable">reasonable</span>
+<span class="chip" id="g8" data-word="soaked in history">soaked in history</span>
+</div>
+<div id="l5-gap-sentences">
+<p class="sentence">1. With only two days in the city, we had to <span class="blank" data-answer="prioritize"></span> which sights to see.</p>
+<p class="sentence">2. The train was so <span class="blank" data-answer="crammed"></span> we had to stand the whole way.</p>
+<p class="sentence">3. Watching the storm roll in over the cliffs was genuinely <span class="blank" data-answer="dramatic"></span>.</p>
+<p class="sentence">4. Rain every afternoon in the rainy season is pretty <span class="blank" data-answer="predictable"></span> at this point.</p>
+<p class="sentence">5. The bakery's <span class="blank" data-answer="speciality"></span> is a type of almond cake you can't find anywhere else.</p>
+<p class="sentence">6. We chose a <span class="blank" data-answer="homestay"></span> so we could practise the language every evening.</p>
+<p class="sentence">7. For the location, the price felt completely <span class="blank" data-answer="reasonable"></span>.</p>
+<p class="sentence">8. The old quarter is <span class="blank" data-answer="soaked in history"></span> — every corner has a story.</p>
+</div>
+<button class="btn" onclick="checkGaps('l5-gap-sentences','l5-gap-result')">Check answers</button>
+<button class="btn secondary" onclick="location.reload()">Reshuffle</button>
+<div class="result-line" id="l5-gap-result"></div>
+</section>
+
+<section>
+<h2>🗣️ Speaking — answer using the word in bold</h2>
+<div class="speaking-q">1. When you travel, what do you <b>prioritize</b> — food, history, nature, or nightlife?</div>
+<div class="speaking-q">2. What's the most <b>crammed</b> tourist attraction you've ever visited?</div>
+<div class="speaking-q">3. Describe somewhere you've been that felt truly <b>dramatic</b>.</div>
+<div class="speaking-q">4. Would you rather stay in a <b>homestay</b>, a <b>pension</b>, or a big hotel? Why?</div>
+<div class="speaking-q">5. What's a local <b>speciality</b> from your city or region that you're proud of?</div>
+<div class="speaking-q">6. Do you think most travel experiences are <b>predictable</b> these days, or can you still be surprised?</div>
+</section>
+
+<section>
+<h2>✍️ Writing task: your own travel blog post</h2>
+<h3>Useful language</h3>
+<div class="useful-lang">
+<div class="col"><h4>Recommending things to do</h4><p>I'd highly recommend …</p><p>You really must visit …</p><p>… is the perfect way/place/spot to (relax)</p><p>… has so much to offer (travellers on a budget)</p><p>A highlight of the (city) for me was …</p></div>
+<div class="col"><h4>Warning and advising</h4><p>You should be aware that …</p><p>Don't forget to …</p><p>It's important (not) to …</p></div>
+</div>
+<p style="margin-top:16px;">Write a short blog post (150–200 words) about a trip you've been on or a place you know well. Think about who you want to interest and why they should read it. Use at least 4 pieces of descriptive language and 3 phrases from the Useful Language box.</p>
+<textarea class="story-box" placeholder="Write your blog post here…"></textarea>
+<h3 style="margin-top:20px;">Checklist — I have…</h3>
+<div class="checklist">
+<label><input type="checkbox"> used descriptive language and local words to make my writing more interesting</label>
+<label><input type="checkbox"> used "you" to speak directly to the reader</label>
+<label><input type="checkbox"> used correct narrative tenses when describing events</label>
+<label><input type="checkbox"> used the Useful Language to give advice and recommendations</label>
+<label><input type="checkbox"> ended the blog in an interesting way (a question or invitation to comment)</label>
+</div>
+</section>
+
+<section>
+<div class="debate-box">
+<h3>⚖️ Debate</h3>
+<p style="font-size:1.1em;font-weight:700;">Motion: "Overtourism means some destinations should limit visitor numbers."</p>
+<p>Prepare for 5 minutes using this lesson's vocabulary, then debate for 8 minutes.</p>
+<div class="phrase-grid">
+<div class="phrase-col"><h4>Useful language — arguing</h4>
+I'd argue that…<br>The main issue with this is…<br>Take, for example, …<br>There's no denying that…</div>
+<div class="phrase-col"><h4>Useful language — responding</h4>
+I see your point, but…<br>That's true up to a point, however…<br>On the other hand, …<br>I'm not convinced that…</div>
+</div>
+</div>
+</section>
+
+</div>
+
+<footer>Unit 3 · Voices Upper-Intermediate — Lesson 5 of 5 · Built for Darina's classroom</footer>
+
+<script>
+function playWord(el){
+  const w = el.getAttribute('data-word');
+  const u = new SpeechSynthesisUtterance(w);
+  u.lang = 'en-GB'; u.rate = 0.9;
+  speechSynthesis.cancel(); speechSynthesis.speak(u);
+}
+document.querySelectorAll('.play-btn').forEach(b=>b.addEventListener('click', ()=>playWord(b)));
+
+function shuffleArray(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+function setupDragFill(bankId, sentId){
+  const bank = document.getElementById(bankId);
+  const sc = document.getElementById(sentId);
+  if(!bank || !sc) return;
+  shuffleArray(Array.from(bank.children)).forEach(c=>bank.appendChild(c));
+  shuffleArray(Array.from(sc.children)).forEach(s=>sc.appendChild(s));
+  let selected = null;
+  bank.querySelectorAll('.chip').forEach(chip=>{
+    chip.setAttribute('draggable','true');
+    chip.addEventListener('dragstart', e=>{
+      e.dataTransfer.setData('text/plain', chip.dataset.word);
+      e.dataTransfer.setData('chipid', chip.id);
+    });
+    chip.addEventListener('click', ()=>{
+      if(chip.classList.contains('used')) return;
+      if(selected) selected.classList.remove('selected');
+      selected = chip; chip.classList.add('selected');
+    });
+  });
+  sc.querySelectorAll('.blank').forEach(blank=>{
+    blank.addEventListener('dragover', e=>e.preventDefault());
+    blank.addEventListener('drop', e=>{
+      e.preventDefault();
+      const word = e.dataTransfer.getData('text/plain');
+      const chipId = e.dataTransfer.getData('chipid');
+      dropWord(blank, word, chipId);
+    });
+    blank.addEventListener('click', ()=>{
+      if(!selected || blank.classList.contains('filled')) return;
+      dropWord(blank, selected.dataset.word, selected.id);
+    });
+  });
+  function dropWord(blank, word, chipId){
+    blank.textContent = word;
+    blank.classList.add('filled');
+    blank.dataset.given = word;
+    const chip = document.getElementById(chipId);
+    if(chip){ chip.classList.add('used'); chip.classList.remove('selected'); }
+    selected = null;
+  }
+}
+setupDragFill('l5-gap-bank','l5-gap-sentences');
+setupDragFill('l5-match-bank','l5-match');
+
+function checkGaps(sentId, resultId){
+  const sc = document.getElementById(sentId);
+  let correct=0, total=0;
+  sc.querySelectorAll('.blank').forEach(b=>{
+    total++;
+    const given=(b.dataset.given||'').toLowerCase().trim();
+    const ans=b.dataset.answer.toLowerCase().trim();
+    if(given===ans){ b.classList.add('correct'); b.classList.remove('incorrect'); correct++; }
+    else { b.classList.add('incorrect'); b.classList.remove('correct'); }
+  });
+  document.getElementById(resultId).textContent = correct+' / '+total+' correct';
+}
+
+function toggleReveal(id){ document.getElementById(id).classList.toggle('show'); }
+</script>
+</body>
+</html>

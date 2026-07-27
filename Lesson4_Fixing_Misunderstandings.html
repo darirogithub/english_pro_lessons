@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 3 · Lesson 4 — Fixing Misunderstandings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--page-bg:#EDE7D9;--text:#484646;--heading:#004F8E;--plashka-bg:#B8A5D2;--plashka-text:#261736;--plashka-light:#EDE7D9;--card-fill:#EDE7D9;--hairline:rgba(72,70,70,.25);--correct-text:#2F6B3A;--correct-bg:#E4EFE3;--correct-border:#4E7C59;--incorrect-text:#8B2E2E;--incorrect-bg:#F7E5E3;--incorrect-border:#B0413E;}
+*{box-sizing:border-box;}
+body{font-family:'Nunito Sans',sans-serif;background:var(--page-bg);color:var(--text);margin:0;line-height:1.65;}
+h1,h2,h3{font-family:'Oswald',sans-serif;font-weight:600;letter-spacing:.02em;color:var(--heading);}
+.nav-lessons{display:flex;gap:8px;flex-wrap:wrap;padding:14px 24px;background:var(--plashka-bg);}
+.nav-lessons a{color:var(--plashka-text);text-decoration:none;font-weight:700;padding:6px 12px;border-radius:6px;font-size:.9em;}
+.nav-lessons a.active{background:var(--heading);color:var(--plashka-light);}
+header.hero{background:var(--plashka-bg);color:var(--plashka-text);padding:44px 30px;}
+header.hero .eyebrow{background:var(--heading);color:var(--plashka-light);display:inline-block;padding:4px 14px;border-radius:20px;font-weight:700;font-size:.8em;margin-bottom:10px;}
+header.hero h1{color:var(--plashka-text);margin:6px 0;font-size:2.3em;}
+header.hero p{margin:0;font-size:1.05em;opacity:.95;}
+.container{max-width:920px;margin:0 auto;padding:10px 24px 60px;}
+section{background:#fff;border:1px solid var(--hairline);border-radius:14px;padding:26px 30px;margin:28px 0;}
+section h2{border-bottom:3px solid var(--plashka-bg);padding-bottom:10px;margin-top:0;}
+section h3{color:var(--heading);margin-bottom:6px;}
+.badge{background:var(--plashka-bg);color:var(--plashka-text);padding:2px 10px;border-radius:12px;font-size:.72em;font-weight:700;margin-left:8px;vertical-align:middle;}
+table.vocab{width:100%;border-collapse:collapse;margin-top:10px;}
+table.vocab th{background:var(--card-fill);text-align:left;padding:10px;}
+table.vocab td{padding:10px;border-bottom:1px solid var(--hairline);vertical-align:top;}
+.play-btn{background:var(--plashka-bg);color:var(--plashka-text);border:none;border-radius:50%;width:34px;height:34px;cursor:pointer;font-size:1em;flex-shrink:0;}
+.play-btn:hover{opacity:.85;}
+.media-embed iframe{width:100%;height:380px;border:none;border-radius:10px;display:block;}
+.reading-text{background:var(--card-fill);border-left:5px solid var(--heading);padding:20px 24px;border-radius:8px;font-size:1.02em;color:var(--text);}
+.word-bank{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0;padding:16px;background:var(--plashka-bg);border-radius:10px;min-height:54px;}
+.chip{background:var(--card-fill);color:var(--plashka-text);padding:8px 16px;border-radius:20px;font-weight:700;cursor:grab;user-select:none;border:none;}
+.chip.used{opacity:.25;cursor:not-allowed;}
+.chip.selected{background:var(--heading);color:var(--plashka-light);}
+.sentence{margin:12px 0;}
+.blank{display:inline-block;min-width:120px;border-bottom:3px dashed var(--heading);padding:2px 10px;font-weight:700;color:var(--heading);cursor:pointer;text-align:center;}
+.blank.filled{border-bottom-style:solid;}
+.blank.correct{color:var(--correct-text);background:var(--correct-bg);border-color:var(--correct-border);}
+.blank.incorrect{color:var(--incorrect-text);background:var(--incorrect-bg);border-color:var(--incorrect-border);}
+input.gap{width:150px;padding:5px 8px;border:2px solid var(--hairline);border-radius:6px;font-family:'Nunito Sans',sans-serif;font-size:.95em;}
+.btn{background:var(--plashka-bg);color:var(--plashka-text);border:none;padding:10px 22px;border-radius:8px;font-weight:700;cursor:pointer;font-size:.95em;margin:10px 8px 0 0;}
+.btn:hover{opacity:.9;}
+.btn.secondary{background:var(--heading);color:var(--plashka-light);}
+.result-line{font-weight:700;margin-top:8px;}
+.reveal{display:none;background:var(--plashka-bg);color:var(--plashka-text);border-left:4px solid var(--heading);padding:14px 18px;margin-top:12px;border-radius:6px;}
+.reveal.show{display:block;}
+.tf-row{display:flex;align-items:center;gap:16px;padding:10px 0;border-bottom:1px solid var(--hairline);flex-wrap:wrap;}
+.tf-row .stmt{flex:1;min-width:200px;}
+.tf-row label{cursor:pointer;margin-right:6px;font-weight:700;}
+.speaking-q{margin:12px 0;padding:10px 0;border-bottom:1px dashed var(--hairline);}
+.speaking-q b{color:var(--heading);}
+img.lesson-photo{width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:14px 0;}
+.debate-box{background:var(--heading);color:var(--plashka-light);border-radius:10px;padding:22px;}
+.debate-box h3{color:var(--plashka-bg);margin-top:0;}
+.debate-box .phrase-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;}
+.debate-box .phrase-col{background:rgba(255,255,255,.12);padding:12px 16px;border-radius:8px;}
+.debate-box .phrase-col h4{color:var(--plashka-bg);margin:0 0 8px;}
+.skill-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px;}
+.skill-card{background:var(--card-fill);border-radius:10px;padding:14px 16px;}
+.skill-card h4{margin:0 0 6px;color:var(--heading);}
+.useful-lang{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:14px;}
+.useful-lang .col{background:var(--card-fill);border-radius:10px;padding:14px 16px;}
+.useful-lang h4{margin:0 0 8px;color:var(--heading);font-size:.95em;}
+.useful-lang p{margin:4px 0;font-size:.92em;}
+.roleplay-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0;}
+.role-card{border:2px dashed var(--heading);border-radius:10px;padding:16px 18px;background:var(--card-fill);}
+.role-card h4{margin:0 0 8px;color:var(--heading);}
+footer{text-align:center;padding:24px;background:var(--plashka-bg);color:var(--plashka-text);font-size:.85em;}
+@media(max-width:700px){.debate-box .phrase-grid,.skill-grid,.useful-lang,.roleplay-pair{grid-template-columns:1fr;}}
+@media print{.no-print{display:none;}.nav-lessons{display:none;}}
+</style>
+</head>
+<body>
+
+<nav class="nav-lessons no-print">
+<a href="Lesson1_No_Place_Like_Home.html">1 · No Place Like Home</a>
+<a href="Lesson2_Its_a_Long_Story.html">2 · It's a Long Story!</a>
+<a href="Lesson3_Out_of_Sight_of_Land.html">3 · Out of Sight of Land</a>
+<a class="active" href="Lesson4_Fixing_Misunderstandings.html">4 · Fixing Misunderstandings</a>
+<a href="Lesson5_Getting_Away_from_the_Crowd.html">5 · Getting Away from the Crowd</a>
+</nav>
+
+<header class="hero">
+<div class="eyebrow">Unit 3 · Travel &amp; Discovery · Lesson 4 of 5 · Roleplay-centred</div>
+<h1>Fixing Misunderstandings</h1>
+<p>Functional language for identifying, clarifying and repairing communication breakdowns (B1+/B2)</p>
+</header>
+
+<div class="container">
+
+<section>
+<h2>🗣️ Warm-up</h2>
+<div class="speaking-q">1. Think of a misunderstanding you've had with someone — in English, your first language, or another language you know. What happened?</div>
+<div class="speaking-q">2. What was the reason? Choose from: the message relied on cultural knowledge the listener didn't have / it used vocabulary the listener didn't know / the message was disorganized / the speaker spoke too fast. Can you think of any other reasons?</div>
+</section>
+
+<section>
+<h2>🎬 My Voice: how misunderstandings happen</h2>
+<div class="media-embed"><iframe src="https://drive.google.com/file/d/1SBc6e9hYpzE1ptEnvR9d3inxnv0ikLy4/preview" allow="autoplay" allowfullscreen></iframe></div>
+<p>Watch the video, then complete the sentences with words from it.</p>
+<div id="video-gap">
+<p class="sentence">1. Messages need to be <input class="gap" data-answer="simple">, <input class="gap" data-answer="clear"> and <input class="gap" data-answer="organized">.</p>
+<p class="sentence">2. If a message is long and complicated, you could ask the speaker to <input class="gap" data-answer="summarize"> it.</p>
+<p class="sentence">3. Information specific to your <input class="gap" data-answer="culture"> can cause misunderstanding if you don't explain it.</p>
+<p class="sentence">4. If a message is disorganized, it might be necessary to <input class="gap" data-answer="start"> again.</p>
+</div>
+<button class="btn" onclick="checkInputs('video-gap','video-gap-result')">Check</button>
+<div class="result-line" id="video-gap-result"></div>
+
+<h3 style="margin-top:26px;">Communication skill: three ways to fix a misunderstanding</h3>
+<div class="skill-grid">
+<div class="skill-card"><h4>Simplify</h4>Speaker: identify the key information and repeat it; check the listener has understood.<br>Listener: ask for a summary.</div>
+<div class="skill-card"><h4>Clarify</h4>Speaker: don't assume cultural knowledge; explain anything unique to your culture/language.<br>Listener: ask the speaker to explain.</div>
+<div class="skill-card"><h4>Organize</h4>Speaker: signpost the order clearly ("First…", "After that…"); write or draw instructions.<br>Listener: ask the speaker to start again.</div>
+</div>
+
+<h3 style="margin-top:26px;">Useful language</h3>
+<div class="useful-lang">
+<div class="col"><h4>Identifying misunderstandings</h4><p>That isn't what I meant.</p><p>I'm getting mixed up.</p><p>That's the wrong way round.</p><p>I'm not following you.</p></div>
+<div class="col"><h4>Fixing misunderstandings</h4><p>Let's start again from the beginning.</p><p>OK, to sum up, you need to…</p><p>So basically, you're saying…, right?</p><p>In other words, …</p><p>Shall I repeat it all back to you?</p></div>
+<div class="col"><h4>Confirming understanding</h4><p>That makes sense.</p><p>Got it.</p><p>I see what you mean.</p></div>
+</div>
+</section>
+
+<section>
+<h2>🎭 Roleplay cards <span class="badge">the main event — pair work, info-gap</span></h2>
+<p>Work in pairs. Each of you only reads your own card — don't show your partner. A misunderstanding is built into every scenario on purpose. Use the Useful Language above to identify it, then fix it.</p>
+
+<div class="roleplay-pair">
+<div class="role-card"><h4>1A — Hotel receptionist</h4>A guest calls to check their booking. You have them down for <b>2 nights, a single room, arriving Thursday the 14th</b>. Answer their questions, but don't volunteer information they don't ask for.</div>
+<div class="role-card"><h4>1B — Guest</h4>You booked online for <b>3 nights, a double room, arriving Thursday the 15th</b>. Call to confirm your booking. Something won't match up — find out what, and fix it politely.</div>
+</div>
+
+<div class="roleplay-pair">
+<div class="role-card"><h4>2A — Local giving directions</h4>A tourist asks how to get to the market. The real route: "Go past the old church, take the second left, then it's opposite the yellow building." Give the directions <b>quickly, all at once, with no signposting words</b> — see if they can follow.</div>
+<div class="role-card"><h4>2B — Lost tourist</h4>Ask a local for directions to the market. Listen carefully — if you get confused or miss a step, use the Useful Language to stop them and ask them to repeat or slow down.</div>
+</div>
+
+<div class="roleplay-pair">
+<div class="role-card"><h4>3A — Local recommending food</h4>Recommend your favourite regional dish to a visitor, using its local name only (invent one, e.g. "you have to try the <i>kanafe</i>") without explaining what's in it or how it's served.</div>
+<div class="role-card"><h4>3B — Visitor</h4>A local recommends a dish you've never heard of. You have dietary restrictions (choose one: vegetarian / allergic to nuts / doesn't eat spicy food). Find out enough about the dish to decide if you can eat it.</div>
+</div>
+
+<div class="roleplay-pair">
+<div class="role-card"><h4>4A — Pharmacist abroad</h4>A customer is trying to describe a health problem. You don't share a first language, so their explanation is vague. Ask clarifying questions until you understand enough to recommend something.</div>
+<div class="role-card"><h4>4B — Tourist</h4>You feel unwell (choose a common minor ailment) but don't know the exact words for your symptoms in English. Try to describe it using gestures, simple words and comparisons. Confirm you've understood the pharmacist's advice before you leave.</div>
+</div>
+
+<p style="margin-top:16px;"><b>After each roleplay:</b> which strategy from the skill box did you use — simplify, clarify, or organize? Which Useful Language phrase actually fixed the misunderstanding?</p>
+</section>
+
+<section>
+<h2>🔊 Vocabulary <span class="badge">click to hear it</span></h2>
+<table class="vocab">
+<tr><th></th><th>Word / phrase</th><th>Definition</th><th>Example</th></tr>
+<tr><td><button class="play-btn" data-word="get mixed up">🔊</button></td><td><b>get mixed up</b></td><td>to become confused about something</td><td>Sorry, I'm getting mixed up — did you say 8am or 8pm?</td></tr>
+<tr><td><button class="play-btn" data-word="in other words">🔊</button></td><td><b>in other words</b></td><td>used to restate something more simply</td><td>In other words, we should check train prices first.</td></tr>
+<tr><td><button class="play-btn" data-word="that makes sense">🔊</button></td><td><b>that makes sense</b></td><td>used to say you understand and agree</td><td>Yes, that makes sense — thanks for explaining.</td></tr>
+<tr><td><button class="play-btn" data-word="follow">🔊</button></td><td><b>follow</b> (someone)</td><td>to understand what someone is explaining</td><td>If I've been following you correctly, this should be right.</td></tr>
+<tr><td><button class="play-btn" data-word="the wrong way round">🔊</button></td><td><b>the wrong way round</b></td><td>in the reverse or opposite order</td><td>You've got it the wrong way round still.</td></tr>
+<tr><td><button class="play-btn" data-word="repeat it back">🔊</button></td><td><b>repeat it back</b></td><td>to say again what someone told you, to check</td><td>Let me repeat it back to you, just to be sure.</td></tr>
+<tr><td><button class="play-btn" data-word="you've got it">🔊</button></td><td><b>you've got it</b></td><td>used to confirm someone understood correctly</td><td>Second left, then straight on — you've got it!</td></tr>
+<tr><td><button class="play-btn" data-word="signpost">🔊</button></td><td><b>signpost</b></td><td>a word that shows the listener where an explanation is going</td><td>Words like "first" and "after that" act as signposts.</td></tr>
+<tr><td><button class="play-btn" data-word="non verbal">🔊</button></td><td><b>non-verbal</b></td><td>not using words, e.g. gestures</td><td>Consider using non-verbal means, like hand gestures.</td></tr>
+<tr><td><button class="play-btn" data-word="proficient">🔊</button></td><td><b>proficient</b></td><td>very competent/skilled, e.g. in a language</td><td>Misunderstandings happen even among proficient English users.</td></tr>
+<tr><td><button class="play-btn" data-word="breakdown in communication">🔊</button></td><td><b>breakdown in communication</b></td><td>a failure in the process of communicating</td><td>Breakdowns in communication happen for several reasons.</td></tr>
+<tr><td><button class="play-btn" data-word="get across">🔊</button></td><td><b>get across</b> (a message)</td><td>to succeed in making people understand something</td><td>If your message isn't getting across, don't just add more words.</td></tr>
+<tr><td><button class="play-btn" data-word="repair a misunderstanding">🔊</button></td><td><b>repair</b> (a misunderstanding)</td><td>to fix a problem in communication</td><td>To repair it, it's best to start again from the beginning.</td></tr>
+</table>
+</section>
+
+<section>
+<h2>✏️ Paraphrase it</h2>
+<p>Rewrite each sentence, replacing the underlined words with a phrase from this lesson. One is extra.</p>
+<ol>
+<li>Could you <u>say that back to me in your own words</u>, just so I know we agree?</li>
+<li>Sorry, I think I've <u>got confused</u> — was the meeting moved to Tuesday or Thursday?</li>
+<li><u>To put it more simply</u>, we just need everyone there by 9.</li>
+<li>I'm sorry, I'm <u>not managing to understand</u> what you're explaining.</li>
+<li>Yes, <u>I understand and agree with</u> that plan completely.</li>
+<li>The instructions were <u>in the reverse order</u> — step 3 should have come first.</li>
+</ol>
+<button class="btn" onclick="toggleReveal('l4-para-answers')">Show answers</button>
+<div class="reveal" id="l4-para-answers">1. repeat it back &nbsp;•&nbsp; 2. got mixed up &nbsp;•&nbsp; 3. in other words &nbsp;•&nbsp; 4. not following you &nbsp;•&nbsp; 5. that makes sense &nbsp;•&nbsp; 6. the wrong way round &nbsp;(extra word: proficient)</div>
+</section>
+
+<section>
+<h2>🙋 True or False — about YOU</h2>
+<div class="tf-row"><span class="stmt">1. I often <b>get mixed up</b> with dates and times, even in my first language.</span><label><input type="radio" name="t1">T</label><label><input type="radio" name="t1">F</label></div>
+<div class="tf-row"><span class="stmt">2. When I don't understand, I usually say so straight away rather than pretending I <b>followed</b>.</span><label><input type="radio" name="t2">T</label><label><input type="radio" name="t2">F</label></div>
+<div class="tf-row"><span class="stmt">3. I consider myself <b>proficient</b> in at least two languages.</span><label><input type="radio" name="t3">T</label><label><input type="radio" name="t3">F</label></div>
+<div class="tf-row"><span class="stmt">4. I've had a real <b>breakdown in communication</b> with someone because of cultural differences.</span><label><input type="radio" name="t4">T</label><label><input type="radio" name="t4">F</label></div>
+<div class="tf-row"><span class="stmt">5. I use <b>non-verbal</b> gestures a lot when I struggle to find the right word.</span><label><input type="radio" name="t5">T</label><label><input type="radio" name="t5">F</label></div>
+<p style="font-style:italic;">Compare with a partner and share a real story behind one answer.</p>
+</section>
+
+<section>
+<h2>🖼️ Describe the picture</h2>
+<img class="lesson-photo" src="https://commons.wikimedia.org/wiki/Special:FilePath/Skymark_Airlines_Check-in_Counter.JPG" alt="Passengers at an airport check-in counter" onerror="this.style.display='none'; document.getElementById('l4-img-fallback').style.display='block';">
+<p id="l4-img-fallback" style="display:none;font-style:italic;">(Picture: passengers at an airline check-in counter, handing over documents to staff.)</p>
+<p>Imagine a misunderstanding is happening right now in this picture. Describe what you think is going wrong, using at least 4 phrases from today's vocabulary (<i>get mixed up, in other words, the wrong way round, follow...</i>).</p>
+</section>
+
+<section>
+<h2>🧩 Fill in the gaps <span class="badge">drag the words — order shuffles every time</span></h2>
+<div class="word-bank" id="l4-gap-bank">
+<span class="chip" id="g1" data-word="get mixed up">get mixed up</span>
+<span class="chip" id="g2" data-word="in other words">in other words</span>
+<span class="chip" id="g3" data-word="that makes sense">that makes sense</span>
+<span class="chip" id="g4" data-word="the wrong way round">the wrong way round</span>
+<span class="chip" id="g5" data-word="repeat it back">repeat it back</span>
+<span class="chip" id="g6" data-word="signpost">signpost</span>
+<span class="chip" id="g7" data-word="non-verbal">non-verbal</span>
+<span class="chip" id="g8" data-word="get across">get across</span>
+</div>
+<div id="l4-gap-sentences">
+<p class="sentence">1. I always <span class="blank" data-answer="get mixed up"></span> between "borrow" and "lend".</p>
+<p class="sentence">2. <span class="blank" data-answer="in other words"></span>, we need to leave by 7 at the latest.</p>
+<p class="sentence">3. Ah, <span class="blank" data-answer="that makes sense"></span> now — thanks for clarifying.</p>
+<p class="sentence">4. You've put the dates <span class="blank" data-answer="the wrong way round"></span> — the flight is before the hotel booking, not after.</p>
+<p class="sentence">5. Shall I <span class="blank" data-answer="repeat it back"></span> to you, just to check we agree?</p>
+<p class="sentence">6. Using words like "first" and "next" helps <span class="blank" data-answer="signpost"></span> your instructions.</p>
+<p class="sentence">7. When words fail, a simple <span class="blank" data-answer="non-verbal"></span> gesture can say it all.</p>
+<p class="sentence">8. However hard she tried, she couldn't <span class="blank" data-answer="get across"></span> what she really meant.</p>
+</div>
+<button class="btn" onclick="checkGaps('l4-gap-sentences','l4-gap-result')">Check answers</button>
+<button class="btn secondary" onclick="location.reload()">Reshuffle</button>
+<div class="result-line" id="l4-gap-result"></div>
+</section>
+
+<section>
+<h2>🗣️ Speaking — answer using the word in bold</h2>
+<div class="speaking-q">1. Tell me about a time you completely <b>got mixed up</b> with plans or directions.</div>
+<div class="speaking-q">2. What do you usually say when you're <b>not following</b> someone in a conversation?</div>
+<div class="speaking-q">3. Do you think you're more <b>proficient</b> at speaking or at listening in English? Why?</div>
+<div class="speaking-q">4. What kind of <b>breakdown in communication</b> is most common between people from different generations?</div>
+<div class="speaking-q">5. When was the last time someone had to <b>repeat something back</b> to you before you understood?</div>
+<div class="speaking-q">6. Do you rely on <b>non-verbal</b> communication a lot when you're abroad? Give an example.</div>
+</section>
+
+<section>
+<div class="debate-box">
+<h3>⚖️ Debate</h3>
+<p style="font-size:1.1em;font-weight:700;">Motion: "Miscommunication is more dangerous in a globalised world than ever before."</p>
+<p>Prepare for 5 minutes using this lesson's Useful Language and vocabulary, then debate for 8 minutes.</p>
+<div class="phrase-grid">
+<div class="phrase-col"><h4>Useful language — arguing</h4>
+I'd argue that…<br>The main risk here is…<br>Take, for example, …<br>There's no denying that…</div>
+<div class="phrase-col"><h4>Useful language — responding</h4>
+I see your point, but…<br>That's true up to a point, however…<br>On the other hand, …<br>I'm not convinced that…</div>
+</div>
+</div>
+</section>
+
+</div>
+
+<footer>Unit 3 · Voices Upper-Intermediate — Lesson 4 of 5 · Built for Darina's classroom</footer>
+
+<script>
+function playWord(el){
+  const w = el.getAttribute('data-word');
+  const u = new SpeechSynthesisUtterance(w);
+  u.lang = 'en-GB'; u.rate = 0.9;
+  speechSynthesis.cancel(); speechSynthesis.speak(u);
+}
+document.querySelectorAll('.play-btn').forEach(b=>b.addEventListener('click', ()=>playWord(b)));
+
+function shuffleArray(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+function setupDragFill(bankId, sentId){
+  const bank = document.getElementById(bankId);
+  const sc = document.getElementById(sentId);
+  if(!bank || !sc) return;
+  shuffleArray(Array.from(bank.children)).forEach(c=>bank.appendChild(c));
+  shuffleArray(Array.from(sc.children)).forEach(s=>sc.appendChild(s));
+  let selected = null;
+  bank.querySelectorAll('.chip').forEach(chip=>{
+    chip.setAttribute('draggable','true');
+    chip.addEventListener('dragstart', e=>{
+      e.dataTransfer.setData('text/plain', chip.dataset.word);
+      e.dataTransfer.setData('chipid', chip.id);
+    });
+    chip.addEventListener('click', ()=>{
+      if(chip.classList.contains('used')) return;
+      if(selected) selected.classList.remove('selected');
+      selected = chip; chip.classList.add('selected');
+    });
+  });
+  sc.querySelectorAll('.blank').forEach(blank=>{
+    blank.addEventListener('dragover', e=>e.preventDefault());
+    blank.addEventListener('drop', e=>{
+      e.preventDefault();
+      const word = e.dataTransfer.getData('text/plain');
+      const chipId = e.dataTransfer.getData('chipid');
+      dropWord(blank, word, chipId);
+    });
+    blank.addEventListener('click', ()=>{
+      if(!selected || blank.classList.contains('filled')) return;
+      dropWord(blank, selected.dataset.word, selected.id);
+    });
+  });
+  function dropWord(blank, word, chipId){
+    blank.textContent = word;
+    blank.classList.add('filled');
+    blank.dataset.given = word;
+    const chip = document.getElementById(chipId);
+    if(chip){ chip.classList.add('used'); chip.classList.remove('selected'); }
+    selected = null;
+  }
+}
+setupDragFill('l4-gap-bank','l4-gap-sentences');
+
+function checkGaps(sentId, resultId){
+  const sc = document.getElementById(sentId);
+  let correct=0, total=0;
+  sc.querySelectorAll('.blank').forEach(b=>{
+    total++;
+    const given=(b.dataset.given||'').toLowerCase().trim();
+    const ans=b.dataset.answer.toLowerCase().trim();
+    if(given===ans){ b.classList.add('correct'); b.classList.remove('incorrect'); correct++; }
+    else { b.classList.add('incorrect'); b.classList.remove('correct'); }
+  });
+  document.getElementById(resultId).textContent = correct+' / '+total+' correct';
+}
+
+function toggleReveal(id){ document.getElementById(id).classList.toggle('show'); }
+
+function checkInputs(containerId, resultId){
+  const c = document.getElementById(containerId);
+  let correct=0, total=0;
+  c.querySelectorAll('input.gap').forEach(inp=>{
+    total++;
+    const ans = (inp.dataset.answer||'').toLowerCase().trim();
+    const val = (inp.value||'').toLowerCase().trim();
+    if(val===ans){ inp.style.borderColor='#4E7C59'; inp.style.background='#E4EFE3'; correct++; }
+    else { inp.style.borderColor='#B0413E'; inp.style.background='#F7E5E3'; }
+  });
+  document.getElementById(resultId).textContent = correct+' / '+total+' correct';
+}
+</script>
+</body>
+</html>
