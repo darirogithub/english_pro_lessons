@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Саша — Vocabulary Test</title>
+<style>
+  :root{
+    --bg:#f7f4ef; --card:#ffffff; --ink:#2f2a26; --muted:#8b8078;
+    --line:#e6ded3; --accent:#c96f4a; --accent-soft:#fdf1ea;
+    --ok:#3f8f6b; --ok-soft:#eaf5ef; --no:#c2413c; --no-soft:#fbeceb;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;padding:32px 16px 64px;background:var(--bg);color:var(--ink);
+       font-family:'Georgia','Times New Roman',serif;}
+  .wrap{max-width:820px;margin:0 auto}
+  h1{font-size:28px;margin:0 0 4px}
+  .sub{color:var(--muted);font-size:15px;margin:0 0 24px}
+  .tools{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap;align-items:center}
+  button.tool{font:inherit;font-size:14px;padding:8px 14px;border:1px solid var(--line);
+       background:var(--card);border-radius:10px;cursor:pointer;color:var(--ink)}
+  button.tool:hover{background:var(--accent-soft);border-color:var(--accent)}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  button.primary:hover{background:#b45f3d;border-color:#b45f3d}
+  .row{display:grid;grid-template-columns:34px 1fr 1fr 34px;gap:12px;align-items:center;
+       background:var(--card);border:1px solid var(--line);border-radius:12px;
+       padding:12px 14px;margin-bottom:10px}
+  .row.correct{border-color:var(--ok);background:var(--ok-soft)}
+  .row.wrong{border-color:var(--no);background:var(--no-soft)}
+  .num{color:var(--muted);font-size:14px;text-align:right}
+  .ru{font-size:17px}
+  .en{font-size:17px;letter-spacing:.06em;color:var(--ink)}
+  .en input{font:inherit;font-size:17px;width:100%;border:none;border-bottom:1px dashed var(--line);
+       background:transparent;padding:4px 2px;color:var(--accent);letter-spacing:.02em}
+  .en input:focus{outline:none;border-bottom-color:var(--accent)}
+  .hint{color:var(--muted)}
+  .mark{font-size:19px;text-align:center;line-height:1}
+  .score{margin-top:24px;padding:18px;border-radius:12px;background:var(--card);
+       border:1px solid var(--line);text-align:center;font-size:20px;display:none}
+  .score.show{display:block}
+  .score b{color:var(--accent);font-size:26px}
+  .score small{display:block;margin-top:6px;font-size:15px;color:var(--muted)}
+  footer{margin-top:28px;color:var(--muted);font-size:14px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Vocabulary Test — Саша</h1>
+  <p class="sub">Слева русское слово, справа первые буквы английского. Допиши слово целиком, а в конце нажми «Проверить» — программа посчитает правильные ответы.</p>
+
+  <div class="tools">
+    <button class="tool primary" id="check">Проверить</button>
+    <button class="tool" id="clearAll">Очистить поля</button>
+  </div>
+
+  <div id="list"></div>
+
+  <div class="score" id="score"></div>
+
+  <footer>25 слов из нашего словаря этого года 🌿</footer>
+</div>
+
+<script>
+const WORDS = [
+  ["нестабильный","volatile"],
+  ["держать обещания","keep promises"],
+  ["намордник","muzzle"],
+  ["наследие","legacy"],
+  ["процентная ставка","interest rate"],
+  ["протолкаться","shove"],
+  ["аутентичность","authenticity"],
+  ["заполнить вакуум","fill the void"],
+  ["дотошный","meticulous"],
+  ["взять кредит","take out a loan"],
+  ["испытывать неловкость","cringe"],
+  ["вдали от проторенных дорог","off the beaten track"],
+  ["сокращаться","dwindle"],
+  ["недооценённый","undervalued"],
+  ["отшельник","hermit"],
+  ["поставить на колени","bring to its knees"],
+  ["правдоподобный","plausible"],
+  ["порочный круг","vicious cycle"],
+  ["взлететь (о ценах)","soar"],
+  ["идти на компромисс","meet in the middle"],
+  ["укоренившийся","ingrained"],
+  ["искоренить бедность","eradicate poverty"],
+  ["поводок","leash"],
+  ["в мгновение ока","within the blink of an eye"],
+  ["невыносимый","obnoxious"]
+];
+
+function hintOf(en){
+  return en.split(" ").map(w => w[0] + "_".repeat(Math.max(w.length-1,1))).join(" ");
+}
+function norm(s){
+  return s.toLowerCase().replace(/[.,!?;:'"]/g,"").replace(/\s+/g," ").trim();
+}
+
+const list = document.getElementById("list");
+WORDS.forEach((pair, i) => {
+  const [ru, en] = pair;
+  const row = document.createElement("div");
+  row.className = "row";
+  row.innerHTML =
+    '<div class="num">' + (i+1) + '.</div>' +
+    '<div class="ru">' + ru + '</div>' +
+    '<div class="en"><span class="hint">' + hintOf(en) + '</span><br><input type="text"></div>' +
+    '<div class="mark"></div>';
+  row.dataset.answer = en;
+  list.appendChild(row);
+});
+
+const scoreBox = document.getElementById("score");
+
+document.getElementById("check").onclick = () => {
+  let correct = 0;
+  document.querySelectorAll(".row").forEach(row => {
+    const val = norm(row.querySelector("input").value);
+    const ok = val !== "" && val === norm(row.dataset.answer);
+    row.classList.toggle("correct", ok);
+    row.classList.toggle("wrong", !ok);
+    row.querySelector(".mark").textContent = ok ? "✅" : "❌";
+    if (ok) correct++;
+  });
+  const total = WORDS.length;
+  let note = "Ещё поработаем над этими словами 💪";
+  if (correct === total) note = "Идеально! Все слова верные 🎉";
+  else if (correct >= total * 0.8) note = "Отличный результат! 🌟";
+  else if (correct >= total * 0.6) note = "Хорошо, но пару слов стоит повторить 🙂";
+  scoreBox.innerHTML = "Правильных ответов: <b>" + correct + " / " + total + "</b><small>" + note + "</small>";
+  scoreBox.classList.add("show");
+  scoreBox.scrollIntoView({behavior:"smooth", block:"center"});
+};
+
+document.getElementById("clearAll").onclick = () => {
+  document.querySelectorAll(".row").forEach(row => {
+    row.querySelector("input").value = "";
+    row.classList.remove("correct","wrong");
+    row.querySelector(".mark").textContent = "";
+  });
+  scoreBox.classList.remove("show");
+};
+</script>
+</body>
+</html>
